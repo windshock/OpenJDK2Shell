@@ -1,0 +1,20 @@
+
+Configuration summary:
+* Name:           ga
+* Debug level:    release
+* HS debug level: product
+* JVM variants:   server
+* JVM features:   server: 'cds compiler1 compiler2 epsilongc g1gc jfr jni-check jvmci jvmti management nmt parallelgc serialgc services shenandoahgc vm-structs zgc' 
+* OpenJDK target: OS: linux, CPU architecture: x86, address length: 64
+* Version string: 17.0.21.1-internal+0-adhoc..src (17.0.21.1-internal)
+
+Tools summary:
+* Boot JDK:       openjdk version "17.0.8" 2023-07-18 OpenJDK Runtime Environment Temurin-17.0.8+7 (build 17.0.8+7) OpenJDK 64-Bit Server VM Temurin-17.0.8+7 (build 17.0.8+7, mixed mode, sharing) (at /opt/java/openjdk)
+* Toolchain:      gcc (GNU Compiler Collection)
+* C Compiler:     Version 11.4.0 (at /usr/bin/gcc)
+* C++ Compiler:   Version 11.4.0 (at /usr/bin/g++)
+
+Build performance summary:
+* Cores to use:   7
+* Memory limit:   7678 MB
+

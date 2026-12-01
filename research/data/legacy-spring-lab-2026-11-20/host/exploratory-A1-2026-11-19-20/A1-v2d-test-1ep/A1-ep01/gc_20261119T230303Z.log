@@ -1,0 +1,29 @@
+[2026-11-19T23:03:03.440+0000][0.005s][info][gc] Using G1
+[2026-11-19T23:03:04.015+0000][0.580s][info][gc,heap] GC(0) Eden regions: 64->0(60)
+[2026-11-19T23:03:04.015+0000][0.580s][info][gc,heap] GC(0) Survivor regions: 0->4(8)
+[2026-11-19T23:03:04.015+0000][0.580s][info][gc,heap] GC(0) Old regions: 0->0
+[2026-11-19T23:03:04.015+0000][0.580s][info][gc,heap] GC(0) Archive regions: 2->2
+[2026-11-19T23:03:04.015+0000][0.580s][info][gc,heap] GC(0) Humongous regions: 0->0
+[2026-11-19T23:03:04.015+0000][0.580s][info][gc     ] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 64M->4M(1280M) 7.021ms
+[2026-11-19T23:03:04.224+0000][0.789s][info][gc,heap] GC(1) Eden regions: 60->0(59)
+[2026-11-19T23:03:04.224+0000][0.789s][info][gc,heap] GC(1) Survivor regions: 4->6(8)
+[2026-11-19T23:03:04.224+0000][0.789s][info][gc,heap] GC(1) Old regions: 0->0
+[2026-11-19T23:03:04.224+0000][0.789s][info][gc,heap] GC(1) Archive regions: 2->2
+[2026-11-19T23:03:04.224+0000][0.789s][info][gc,heap] GC(1) Humongous regions: 0->0
+[2026-11-19T23:03:04.224+0000][0.789s][info][gc     ] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 64M->6M(1280M) 5.119ms
+[2026-11-19T23:03:04.591+0000][1.157s][info][gc,heap] GC(2) Eden regions: 55->0(63)
+[2026-11-19T23:03:04.591+0000][1.157s][info][gc,heap] GC(2) Survivor regions: 6->5(9)
+[2026-11-19T23:03:04.591+0000][1.157s][info][gc,heap] GC(2) Old regions: 0->4
+[2026-11-19T23:03:04.591+0000][1.157s][info][gc,heap] GC(2) Archive regions: 2->2
+[2026-11-19T23:03:04.591+0000][1.157s][info][gc,heap] GC(2) Humongous regions: 0->0
+[2026-11-19T23:03:04.592+0000][1.157s][info][gc     ] GC(2) Pause Young (Concurrent Start) (Metadata GC Threshold) 61M->8M(1280M) 8.297ms
+[2026-11-19T23:03:04.592+0000][1.157s][info][gc     ] GC(3) Concurrent Mark Cycle
+[2026-11-19T23:03:04.599+0000][1.165s][info][gc     ] GC(3) Pause Remark 9M->9M(1280M) 2.334ms
+[2026-11-19T23:03:04.602+0000][1.167s][info][gc     ] GC(3) Pause Cleanup 10M->10M(1280M) 0.101ms
+[2026-11-19T23:03:04.609+0000][1.174s][info][gc     ] GC(3) Concurrent Mark Cycle 17.403ms
+[2026-11-19T23:04:31.235+0000][87.801s][info][gc,heap] GC(4) Eden regions: 65->0(111)
+[2026-11-19T23:04:31.235+0000][87.801s][info][gc,heap] GC(4) Survivor regions: 5->8(9)
+[2026-11-19T23:04:31.235+0000][87.801s][info][gc,heap] GC(4) Old regions: 4->4
+[2026-11-19T23:04:31.235+0000][87.801s][info][gc,heap] GC(4) Archive regions: 2->2
+[2026-11-19T23:04:31.235+0000][87.801s][info][gc,heap] GC(4) Humongous regions: 0->0
+[2026-11-19T23:04:31.235+0000][87.801s][info][gc     ] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 73M->11M(1280M) 5.240ms

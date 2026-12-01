@@ -9,6 +9,7 @@
 |---|---|
 | `RESEARCH-PLAN-2026-11-23.md` (리포 루트) | 통합 계획 v2.0 (트랙 C 정정·D 방어·Phase 0~3) |
 | `RESEARCH-PLAN-2026-12-01.md` (리포 루트) | 통합 계획 v2.1 — Issue #2(판정 오라클)·#3(공개 PoC 교차검증) 반영, Issue #1 PI 미결 정리 |
+| `data/legacy-spring-lab-2026-11-20/README.md` | 사전등록 이전 spring-lab 기록 (11/18~20, Temurin 17.0.8+7 크래시 hs_err 7건) — 격리·보존, 분석 제외 |
 | `PREREG-2026-11-23.md` | 사전등록 (arm·프로토콜·지표·결정규칙) + deviation D-1·D-2 (잠금 5fbe402) |
 | `RESULTS-2026-11-23.md` | 실험 A·B 결과 (A causal supported / B INCONCLUSIVE), 독립 감사 반영 |
 | `mechanism/MECH-PLAN.md`·`MECH-RESULTS.md` | 중간 기전 확인 (A Unsafe 헤더 diff · B fastdebug 검증기) + 유출 "불가능 아님" 검토 |
@@ -54,7 +55,7 @@ research/mechanism/run_mech.sh pull; research/mechanism/run_mech.sh teardown
 
 ## 데이터 — `data/`
 `main-2026-11-23/`(40 episode, lane별 ep/ + attempts_merged.jsonl + analysis.md), `mechanism/out/`,
-`main-2026-11-23-prepar/`·`legacy-spring-lab-2026-11-20/`(격리·보존, 분석 제외).
+`main-2026-11-23-prepar/`·`legacy-spring-lab-2026-11-20/`(격리·보존, 분석 제외 — 뒤의 것은 같은 폴더의 `README.md` 참조).
 
 ## 정리 체크
 ```bash

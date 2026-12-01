@@ -1,0 +1,239 @@
+════ OVERNIGHT CAMPAIGN START Wed Nov 18 20:45:41 KST 2026 max=45 ════
+── attempt 1/45 @ 20:45:41 ──
+[D] dropped f74
+[C] cycles 2 -> 3
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:46:16.932+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 2/45 @ 20:46:29 ──
+[D] dropped f75
+[C] cycles 3 -> 4
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:47:10.511+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 3/45 @ 20:47:23 ──
+[D] dropped f76
+[C] cycles 5 -> 6
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:48:03.649+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 4/45 @ 20:48:16 ──
+[D] dropped f77
+[C] cycles 7 -> 8
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:48:56.794+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 5/45 @ 20:49:09 ──
+[D] dropped f78
+[C] cycles 9 -> 10
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:49:49.691+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 6/45 @ 20:50:02 ──
+[D] dropped f79
+[C] cycles 11 -> 12
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:50:42.619+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 7/45 @ 20:50:55 ──
+[D] dropped f80
+[C] cycles 67 -> 68
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:51:35.073+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 8/45 @ 20:51:47 ──
+[D] dropped f81
+[C] cycles 69 -> 70
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:52:25.939+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 9/45 @ 20:52:38 ──
+[D] dropped f82
+[C] cycles 71 -> 72
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:53:18.726+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 10/45 @ 20:53:31 ──
+[D] dropped f71
+[C] cycles 73 -> 74
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:54:11.652+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 11/45 @ 20:54:24 ──
+[D] dropped f72
+[C] cycles 75 -> 76
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:55:04.561+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 12/45 @ 20:55:17 ──
+[D] dropped f73
+[C] cycles 77 -> 78
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:55:57.417+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 13/45 @ 20:56:10 ──
+[D] dropped f74
+[C] cycles 116 -> 117
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:56:49.375+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 14/45 @ 20:57:02 ──
+[D] dropped f75
+[C] cycles 117 -> 118
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:57:42.347+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 15/45 @ 20:57:54 ──
+[D] dropped f76
+[C] cycles 118 -> 119
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:58:37.110+00:00","status":500,"error":"Int
+[H] heap: 5981:
+NO-HIT — rotating
+── attempt 16/45 @ 20:58:49 ──
+[D] dropped f77
+[C] cycles 120 -> 121
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T11:59:30.039+00:00","status":500,"error":"Int
+[H] heap: 5981:
+★★★ JVM DIED during probes (corruption touched) ★★★
+CRASH — waiting for auto-restart + rebuild
+app recovered
+── attempt 17/45 @ 21:01:07 ──
+[D] dropped f78
+[C] cycles 7 -> 8
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:01:49.188+00:00","status":500,"error":"Int
+[H] heap: 11926:
+NO-HIT — rotating
+── attempt 18/45 @ 21:02:01 ──
+[D] dropped f79
+[C] cycles 9 -> 10
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:02:42.886+00:00","status":500,"error":"Int
+[H] heap: 11926:
+NO-HIT — rotating
+── attempt 19/45 @ 21:02:55 ──
+[D] dropped f80
+[C] cycles 11 -> 12
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:03:36.106+00:00","status":500,"error":"Int
+[H] heap: 11926:
+★★★ JVM DIED during probes (corruption touched) ★★★
+CRASH — waiting for auto-restart + rebuild
+app recovered
+── attempt 20/45 @ 21:05:13 ──
+[D] dropped f81
+[C] cycles 7 -> 8
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:05:57.301+00:00","status":500,"error":"Int
+[H] heap: 17476:
+NO-HIT — rotating
+── attempt 21/45 @ 21:06:09 ──
+[D] dropped f82
+[C] cycles 9 -> 10
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:06:50.825+00:00","status":500,"error":"Int
+[H] heap: 17476:
+NO-HIT — rotating
+── attempt 22/45 @ 21:07:03 ──
+[D] dropped f71
+[C] cycles 11 -> 12
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:07:43.998+00:00","status":500,"error":"Int
+[H] heap: 17476:
+★★★ JVM DIED during probes (corruption touched) ★★★
+CRASH — waiting for auto-restart + rebuild
+app recovered
+── attempt 23/45 @ 21:09:21 ──
+[D] dropped f72
+[C] cycles 7 -> 8
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:10:03.334+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 24/45 @ 21:10:16 ──
+[D] dropped f73
+[C] cycles 9 -> 10
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:10:56.830+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 25/45 @ 21:11:09 ──
+[D] dropped f74
+[C] cycles 11 -> 12
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:11:50.054+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 26/45 @ 21:12:02 ──
+[D] dropped f75
+[C] cycles 13 -> 14
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:12:43.126+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 27/45 @ 21:12:55 ──
+[D] dropped f76
+[C] cycles 15 -> 16
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:13:38.106+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 28/45 @ 21:13:50 ──
+[D] dropped f77
+[C] cycles 17 -> 18
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:14:33.010+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 29/45 @ 21:14:45 ──
+[D] dropped f78
+[C] cycles 71 -> 72
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:15:25.486+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 30/45 @ 21:15:38 ──
+[D] dropped f79
+[C] cycles 73 -> 74
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:16:18.357+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 31/45 @ 21:16:31 ──
+[D] dropped f80
+[C] cycles 75 -> 76
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:17:11.233+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 32/45 @ 21:17:23 ──
+[D] dropped f81
+[C] cycles 77 -> 78
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:18:04.177+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 33/45 @ 21:18:16 ──
+[D] dropped f82
+[C] cycles 79 -> 80
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:18:59.003+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 34/45 @ 21:19:11 ──
+[D] dropped f71
+[C] cycles 81 -> 82
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:19:53.782+00:00","status":500,"error":"Int
+[H] heap: 23026:
+NO-HIT — rotating
+── attempt 35/45 @ 21:20:06 ──
+[D] dropped f72
+[C] cycles 111 -> 112
+[T] trigger -> HTTP 500 {"timestamp":"2026-11-18T12:20:25.473+00:00","status":500,"error":"Int
+[H] heap: 23026:
+★★★ JVM DIED during probes (corruption touched) ★★★
+CRASH — waiting for auto-restart + rebuild
+── attempt 36/45 @ 21:42:28 ──
+app not ready 20min — skipping attempt
+── attempt 37/45 @ 22:03:48 ──
+app not ready 20min — skipping attempt
+── attempt 38/45 @ 22:25:08 ──
+app not ready 20min — skipping attempt
+── attempt 39/45 @ 22:46:25 ──
+app not ready 20min — skipping attempt
+── attempt 40/45 @ 23:07:45 ──
+app not ready 20min — skipping attempt
+── attempt 41/45 @ 23:29:05 ──
+app not ready 20min — skipping attempt
+── attempt 42/45 @ 23:50:30 ──
+app not ready 20min — skipping attempt
+── attempt 43/45 @ 00:11:50 ──
+app not ready 20min — skipping attempt
+── attempt 44/45 @ 00:33:10 ──
+app not ready 20min — skipping attempt
+── attempt 45/45 @ 00:54:30 ──
+app not ready 20min — skipping attempt
+════ OVERNIGHT CAMPAIGN END Thu Nov 19 01:15:50 KST 2026 ════

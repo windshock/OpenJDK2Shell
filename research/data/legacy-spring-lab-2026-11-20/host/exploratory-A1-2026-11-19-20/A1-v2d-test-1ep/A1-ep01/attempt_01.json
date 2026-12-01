@@ -1,0 +1,50 @@
+{
+ "schema": "run.v1",
+ "arm": "A1",
+ "episode_id": "A1-ep01",
+ "attempt_id": 1,
+ "cycle": 0,
+ "drop_id": "f72",
+ "shape": "pad2",
+ "trigger_http_code": 500,
+ "iae_count": 1,
+ "gc_cycle_before": 9,
+ "gc_cycle_after": 9,
+ "gc_features_pre": {
+  "gc_file": "gc_20261119T230104Z.log",
+  "cycles": 9,
+  "last_cycle_uptime_s": 115.825,
+  "last_cycle_wall": "2026-11-19T23:03:00.820+0000",
+  "hum_regions": 852,
+  "hum_delta_events": 1630,
+  "hum_cause_pauses": 33,
+  "last_gc_used_mb": 897,
+  "heap_capacity_mb": 1280,
+  "cycle_uptimes": [
+   1.09,
+   10.561,
+   10.951,
+   11.197,
+   11.226,
+   11.252,
+   17.006,
+   21.537,
+   115.825
+  ]
+ },
+ "heap_used_mb_pre": 902,
+ "heap_info_pre_raw": "5845: garbage-first heap total 1310720K, used 923974K [0x00000000b0000000, 0x0000000100000000) region size 1024K, 8 young (8192K), 1 survivors (1024K) Metaspace used 30872K, committed 31168K, reserved 1114112K class space used 3601K, committed 3712K, reserved 1048576K",
+ "cache_bytes_pre": 887087400,
+ "diag_post": {},
+ "diag_anomalies": {},
+ "alive": false,
+ "crash": 1,
+ "disclosed_ids": [],
+ "hs_err_files": [
+  "hs_err_pid5845.log"
+ ],
+ "t_attempt_start": "2026-11-19T23:03:00.860Z",
+ "t_trigger": "2026-11-19T23:04:31.332Z",
+ "drop_to_trigger_s": 90.16,
+ "jvm_pid": 5845
+}

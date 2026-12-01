@@ -1,0 +1,303 @@
+[2026-11-19T23:37:22.766+0000][0.005s][info][gc] Using G1
+[2026-11-19T23:37:23.260+0000][0.499s][info][gc,heap] GC(0) Eden regions: 64->0(60)
+[2026-11-19T23:37:23.260+0000][0.499s][info][gc,heap] GC(0) Survivor regions: 0->4(8)
+[2026-11-19T23:37:23.260+0000][0.499s][info][gc,heap] GC(0) Old regions: 0->0
+[2026-11-19T23:37:23.260+0000][0.499s][info][gc,heap] GC(0) Archive regions: 2->2
+[2026-11-19T23:37:23.260+0000][0.499s][info][gc,heap] GC(0) Humongous regions: 0->0
+[2026-11-19T23:37:23.260+0000][0.499s][info][gc     ] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 64M->4M(1280M) 5.403ms
+[2026-11-19T23:37:23.431+0000][0.671s][info][gc,heap] GC(1) Eden regions: 60->0(59)
+[2026-11-19T23:37:23.431+0000][0.671s][info][gc,heap] GC(1) Survivor regions: 4->6(8)
+[2026-11-19T23:37:23.431+0000][0.671s][info][gc,heap] GC(1) Old regions: 0->0
+[2026-11-19T23:37:23.431+0000][0.671s][info][gc,heap] GC(1) Archive regions: 2->2
+[2026-11-19T23:37:23.431+0000][0.671s][info][gc,heap] GC(1) Humongous regions: 0->0
+[2026-11-19T23:37:23.431+0000][0.671s][info][gc     ] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 64M->6M(1280M) 4.159ms
+[2026-11-19T23:37:23.782+0000][1.022s][info][gc,heap] GC(2) Eden regions: 54->0(62)
+[2026-11-19T23:37:23.782+0000][1.022s][info][gc,heap] GC(2) Survivor regions: 6->5(9)
+[2026-11-19T23:37:23.782+0000][1.022s][info][gc,heap] GC(2) Old regions: 0->4
+[2026-11-19T23:37:23.782+0000][1.022s][info][gc,heap] GC(2) Archive regions: 2->2
+[2026-11-19T23:37:23.782+0000][1.022s][info][gc,heap] GC(2) Humongous regions: 0->0
+[2026-11-19T23:37:23.782+0000][1.022s][info][gc     ] GC(2) Pause Young (Concurrent Start) (Metadata GC Threshold) 60M->8M(1280M) 6.079ms
+[2026-11-19T23:37:23.782+0000][1.022s][info][gc     ] GC(3) Concurrent Mark Cycle
+[2026-11-19T23:37:23.789+0000][1.029s][info][gc     ] GC(3) Pause Remark 10M->10M(1280M) 1.927ms
+[2026-11-19T23:37:23.792+0000][1.031s][info][gc     ] GC(3) Pause Cleanup 10M->10M(1280M) 0.103ms
+[2026-11-19T23:37:23.797+0000][1.036s][info][gc     ] GC(3) Concurrent Mark Cycle 14.456ms
+[2026-11-19T23:37:28.973+0000][6.213s][info][gc,heap] GC(4) Eden regions: 64->0(80)
+[2026-11-19T23:37:28.973+0000][6.213s][info][gc,heap] GC(4) Survivor regions: 5->7(9)
+[2026-11-19T23:37:28.973+0000][6.213s][info][gc,heap] GC(4) Old regions: 4->4
+[2026-11-19T23:37:28.973+0000][6.213s][info][gc,heap] GC(4) Archive regions: 2->2
+[2026-11-19T23:37:28.973+0000][6.213s][info][gc,heap] GC(4) Humongous regions: 0->0
+[2026-11-19T23:37:28.973+0000][6.213s][info][gc     ] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 72M->11M(1280M) 6.574ms
+[2026-11-19T23:39:26.744+0000][123.984s][info][gc,heap] GC(5) Eden regions: 80->0(148)
+[2026-11-19T23:39:26.744+0000][123.984s][info][gc,heap] GC(5) Survivor regions: 7->5(11)
+[2026-11-19T23:39:26.744+0000][123.984s][info][gc,heap] GC(5) Old regions: 4->7
+[2026-11-19T23:39:26.744+0000][123.984s][info][gc,heap] GC(5) Archive regions: 2->2
+[2026-11-19T23:39:26.744+0000][123.984s][info][gc,heap] GC(5) Humongous regions: 117->0
+[2026-11-19T23:39:26.745+0000][123.984s][info][gc     ] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 208M->12M(1280M) 7.009ms
+[2026-11-19T23:39:27.142+0000][124.382s][info][gc,heap] GC(6) Eden regions: 12->0(269)
+[2026-11-19T23:39:27.142+0000][124.382s][info][gc,heap] GC(6) Survivor regions: 5->5(19)
+[2026-11-19T23:39:27.142+0000][124.382s][info][gc,heap] GC(6) Old regions: 7->7
+[2026-11-19T23:39:27.142+0000][124.382s][info][gc,heap] GC(6) Archive regions: 2->2
+[2026-11-19T23:39:27.142+0000][124.382s][info][gc,heap] GC(6) Humongous regions: 564->108
+[2026-11-19T23:39:27.142+0000][124.382s][info][gc     ] GC(6) Pause Young (Concurrent Start) (G1 Humongous Allocation) 587M->120M(1280M) 5.550ms
+[2026-11-19T23:39:27.142+0000][124.382s][info][gc     ] GC(7) Concurrent Undo Cycle
+[2026-11-19T23:39:27.143+0000][124.383s][info][gc     ] GC(7) Concurrent Undo Cycle 0.862ms
+[2026-11-19T23:39:27.307+0000][124.547s][info][gc,heap] GC(8) Eden regions: 6->0(510)
+[2026-11-19T23:39:27.307+0000][124.547s][info][gc,heap] GC(8) Survivor regions: 5->5(35)
+[2026-11-19T23:39:27.307+0000][124.547s][info][gc,heap] GC(8) Old regions: 7->7
+[2026-11-19T23:39:27.307+0000][124.547s][info][gc,heap] GC(8) Archive regions: 2->2
+[2026-11-19T23:39:27.307+0000][124.547s][info][gc,heap] GC(8) Humongous regions: 564->180
+[2026-11-19T23:39:27.307+0000][124.547s][info][gc     ] GC(8) Pause Young (Concurrent Start) (G1 Humongous Allocation) 582M->192M(1280M) 4.606ms
+[2026-11-19T23:39:27.307+0000][124.547s][info][gc     ] GC(9) Concurrent Undo Cycle
+[2026-11-19T23:39:27.308+0000][124.548s][info][gc     ] GC(9) Concurrent Undo Cycle 1.053ms
+[2026-11-19T23:39:27.449+0000][124.689s][info][gc,heap] GC(10) Eden regions: 6->0(763)
+[2026-11-19T23:39:27.449+0000][124.689s][info][gc,heap] GC(10) Survivor regions: 5->5(65)
+[2026-11-19T23:39:27.449+0000][124.689s][info][gc,heap] GC(10) Old regions: 7->7
+[2026-11-19T23:39:27.449+0000][124.689s][info][gc,heap] GC(10) Archive regions: 2->2
+[2026-11-19T23:39:27.449+0000][124.689s][info][gc,heap] GC(10) Humongous regions: 566->222
+[2026-11-19T23:39:27.449+0000][124.689s][info][gc     ] GC(10) Pause Young (Concurrent Start) (G1 Humongous Allocation) 584M->234M(1280M) 5.092ms
+[2026-11-19T23:39:27.449+0000][124.689s][info][gc     ] GC(11) Concurrent Undo Cycle
+[2026-11-19T23:39:27.450+0000][124.690s][info][gc     ] GC(11) Concurrent Undo Cycle 0.962ms
+[2026-11-19T23:39:27.576+0000][124.816s][info][gc,heap] GC(12) Eden regions: 6->0(763)
+[2026-11-19T23:39:27.576+0000][124.816s][info][gc,heap] GC(12) Survivor regions: 5->5(96)
+[2026-11-19T23:39:27.576+0000][124.816s][info][gc,heap] GC(12) Old regions: 7->7
+[2026-11-19T23:39:27.576+0000][124.816s][info][gc,heap] GC(12) Archive regions: 2->2
+[2026-11-19T23:39:27.576+0000][124.816s][info][gc,heap] GC(12) Humongous regions: 564->276
+[2026-11-19T23:39:27.576+0000][124.816s][info][gc     ] GC(12) Pause Young (Concurrent Start) (G1 Humongous Allocation) 582M->288M(1280M) 4.784ms
+[2026-11-19T23:39:27.576+0000][124.816s][info][gc     ] GC(13) Concurrent Undo Cycle
+[2026-11-19T23:39:27.577+0000][124.817s][info][gc     ] GC(13) Concurrent Undo Cycle 1.061ms
+[2026-11-19T23:39:27.681+0000][124.921s][info][gc,heap] GC(14) Eden regions: 6->0(763)
+[2026-11-19T23:39:27.681+0000][124.921s][info][gc,heap] GC(14) Survivor regions: 5->5(96)
+[2026-11-19T23:39:27.681+0000][124.921s][info][gc,heap] GC(14) Old regions: 7->7
+[2026-11-19T23:39:27.681+0000][124.921s][info][gc,heap] GC(14) Archive regions: 2->2
+[2026-11-19T23:39:27.681+0000][124.921s][info][gc,heap] GC(14) Humongous regions: 566->334
+[2026-11-19T23:39:27.681+0000][124.921s][info][gc     ] GC(14) Pause Young (Concurrent Start) (G1 Humongous Allocation) 583M->346M(1280M) 4.631ms
+[2026-11-19T23:39:27.681+0000][124.921s][info][gc     ] GC(15) Concurrent Undo Cycle
+[2026-11-19T23:39:27.682+0000][124.922s][info][gc     ] GC(15) Concurrent Undo Cycle 0.890ms
+[2026-11-19T23:39:27.764+0000][125.004s][info][gc,heap] GC(16) Eden regions: 5->0(743)
+[2026-11-19T23:39:27.764+0000][125.004s][info][gc,heap] GC(16) Survivor regions: 5->5(96)
+[2026-11-19T23:39:27.764+0000][125.004s][info][gc,heap] GC(16) Old regions: 7->7
+[2026-11-19T23:39:27.764+0000][125.004s][info][gc,heap] GC(16) Archive regions: 2->2
+[2026-11-19T23:39:27.764+0000][125.004s][info][gc,heap] GC(16) Humongous regions: 562->370
+[2026-11-19T23:39:27.764+0000][125.004s][info][gc     ] GC(16) Pause Young (Concurrent Start) (G1 Humongous Allocation) 578M->382M(1280M) 5.176ms
+[2026-11-19T23:39:27.764+0000][125.004s][info][gc     ] GC(17) Concurrent Undo Cycle
+[2026-11-19T23:39:27.766+0000][125.005s][info][gc     ] GC(17) Concurrent Undo Cycle 1.239ms
+[2026-11-19T23:39:27.838+0000][125.077s][info][gc,heap] GC(18) Eden regions: 4->0(718)
+[2026-11-19T23:39:27.838+0000][125.077s][info][gc,heap] GC(18) Survivor regions: 5->5(94)
+[2026-11-19T23:39:27.838+0000][125.077s][info][gc,heap] GC(18) Old regions: 7->7
+[2026-11-19T23:39:27.838+0000][125.077s][info][gc,heap] GC(18) Archive regions: 2->2
+[2026-11-19T23:39:27.838+0000][125.077s][info][gc,heap] GC(18) Humongous regions: 560->400
+[2026-11-19T23:39:27.838+0000][125.077s][info][gc     ] GC(18) Pause Young (Concurrent Start) (G1 Humongous Allocation) 575M->412M(1280M) 4.581ms
+[2026-11-19T23:39:27.838+0000][125.077s][info][gc     ] GC(19) Concurrent Undo Cycle
+[2026-11-19T23:39:27.839+0000][125.078s][info][gc     ] GC(19) Concurrent Undo Cycle 0.911ms
+[2026-11-19T23:39:27.902+0000][125.142s][info][gc,heap] GC(20) Eden regions: 4->0(708)
+[2026-11-19T23:39:27.902+0000][125.142s][info][gc,heap] GC(20) Survivor regions: 5->5(91)
+[2026-11-19T23:39:27.902+0000][125.142s][info][gc,heap] GC(20) Old regions: 7->7
+[2026-11-19T23:39:27.902+0000][125.142s][info][gc,heap] GC(20) Archive regions: 2->2
+[2026-11-19T23:39:27.902+0000][125.142s][info][gc,heap] GC(20) Humongous regions: 566->414
+[2026-11-19T23:39:27.902+0000][125.142s][info][gc     ] GC(20) Pause Young (Concurrent Start) (G1 Humongous Allocation) 582M->426M(1280M) 4.645ms
+[2026-11-19T23:39:27.903+0000][125.142s][info][gc     ] GC(21) Concurrent Undo Cycle
+[2026-11-19T23:39:27.904+0000][125.143s][info][gc     ] GC(21) Concurrent Undo Cycle 1.005ms
+[2026-11-19T23:39:27.964+0000][125.204s][info][gc,heap] GC(22) Eden regions: 4->0(688)
+[2026-11-19T23:39:27.964+0000][125.204s][info][gc,heap] GC(22) Survivor regions: 5->5(90)
+[2026-11-19T23:39:27.964+0000][125.204s][info][gc,heap] GC(22) Old regions: 7->7
+[2026-11-19T23:39:27.964+0000][125.204s][info][gc,heap] GC(22) Archive regions: 2->2
+[2026-11-19T23:39:27.964+0000][125.204s][info][gc,heap] GC(22) Humongous regions: 566->438
+[2026-11-19T23:39:27.964+0000][125.204s][info][gc     ] GC(22) Pause Young (Concurrent Start) (G1 Humongous Allocation) 581M->450M(1280M) 4.455ms
+[2026-11-19T23:39:27.965+0000][125.204s][info][gc     ] GC(23) Concurrent Undo Cycle
+[2026-11-19T23:39:27.965+0000][125.205s][info][gc     ] GC(23) Concurrent Undo Cycle 0.853ms
+[2026-11-19T23:39:28.010+0000][125.250s][info][gc,heap] GC(24) Eden regions: 4->0(664)
+[2026-11-19T23:39:28.010+0000][125.250s][info][gc,heap] GC(24) Survivor regions: 5->5(87)
+[2026-11-19T23:39:28.010+0000][125.250s][info][gc,heap] GC(24) Old regions: 7->7
+[2026-11-19T23:39:28.010+0000][125.250s][info][gc,heap] GC(24) Archive regions: 2->2
+[2026-11-19T23:39:28.010+0000][125.250s][info][gc,heap] GC(24) Humongous regions: 560->464
+[2026-11-19T23:39:28.010+0000][125.250s][info][gc     ] GC(24) Pause Young (Concurrent Start) (G1 Humongous Allocation) 575M->476M(1280M) 3.896ms
+[2026-11-19T23:39:28.010+0000][125.250s][info][gc     ] GC(25) Concurrent Undo Cycle
+[2026-11-19T23:39:28.011+0000][125.251s][info][gc     ] GC(25) Concurrent Undo Cycle 1.170ms
+[2026-11-19T23:39:28.043+0000][125.283s][info][gc,heap] GC(26) Eden regions: 2->0(638)
+[2026-11-19T23:39:28.043+0000][125.283s][info][gc,heap] GC(26) Survivor regions: 5->5(84)
+[2026-11-19T23:39:28.043+0000][125.283s][info][gc,heap] GC(26) Old regions: 7->7
+[2026-11-19T23:39:28.043+0000][125.283s][info][gc,heap] GC(26) Archive regions: 2->2
+[2026-11-19T23:39:28.043+0000][125.283s][info][gc,heap] GC(26) Humongous regions: 564->492
+[2026-11-19T23:39:28.043+0000][125.283s][info][gc     ] GC(26) Pause Young (Concurrent Start) (G1 Humongous Allocation) 578M->504M(1280M) 4.229ms
+[2026-11-19T23:39:28.043+0000][125.283s][info][gc     ] GC(27) Concurrent Undo Cycle
+[2026-11-19T23:39:28.044+0000][125.284s][info][gc     ] GC(27) Concurrent Undo Cycle 0.826ms
+[2026-11-19T23:39:28.073+0000][125.313s][info][gc,heap] GC(28) Eden regions: 2->0(635)
+[2026-11-19T23:39:28.073+0000][125.313s][info][gc,heap] GC(28) Survivor regions: 5->5(81)
+[2026-11-19T23:39:28.073+0000][125.313s][info][gc,heap] GC(28) Old regions: 7->7
+[2026-11-19T23:39:28.073+0000][125.313s][info][gc,heap] GC(28) Archive regions: 2->2
+[2026-11-19T23:39:28.073+0000][125.313s][info][gc,heap] GC(28) Humongous regions: 560->496
+[2026-11-19T23:39:28.073+0000][125.313s][info][gc     ] GC(28) Pause Young (Concurrent Start) (G1 Humongous Allocation) 574M->508M(1280M) 4.005ms
+[2026-11-19T23:39:28.073+0000][125.313s][info][gc     ] GC(29) Concurrent Undo Cycle
+[2026-11-19T23:39:28.074+0000][125.314s][info][gc     ] GC(29) Concurrent Undo Cycle 0.871ms
+[2026-11-19T23:39:28.105+0000][125.345s][info][gc,heap] GC(30) Eden regions: 3->0(632)
+[2026-11-19T23:39:28.105+0000][125.345s][info][gc,heap] GC(30) Survivor regions: 5->5(80)
+[2026-11-19T23:39:28.105+0000][125.345s][info][gc,heap] GC(30) Old regions: 7->7
+[2026-11-19T23:39:28.105+0000][125.345s][info][gc,heap] GC(30) Archive regions: 2->2
+[2026-11-19T23:39:28.105+0000][125.345s][info][gc,heap] GC(30) Humongous regions: 564->500
+[2026-11-19T23:39:28.105+0000][125.345s][info][gc     ] GC(30) Pause Young (Concurrent Start) (G1 Humongous Allocation) 579M->512M(1280M) 4.348ms
+[2026-11-19T23:39:28.105+0000][125.345s][info][gc     ] GC(31) Concurrent Undo Cycle
+[2026-11-19T23:39:28.106+0000][125.346s][info][gc     ] GC(31) Concurrent Undo Cycle 0.837ms
+[2026-11-19T23:39:28.138+0000][125.377s][info][gc,heap] GC(32) Eden regions: 2->0(628)
+[2026-11-19T23:39:28.138+0000][125.377s][info][gc,heap] GC(32) Survivor regions: 5->2(80)
+[2026-11-19T23:39:28.138+0000][125.377s][info][gc,heap] GC(32) Old regions: 7->11
+[2026-11-19T23:39:28.138+0000][125.377s][info][gc,heap] GC(32) Archive regions: 2->2
+[2026-11-19T23:39:28.138+0000][125.377s][info][gc,heap] GC(32) Humongous regions: 560->504
+[2026-11-19T23:39:28.138+0000][125.377s][info][gc     ] GC(32) Pause Young (Concurrent Start) (G1 Humongous Allocation) 574M->516M(1280M) 4.843ms
+[2026-11-19T23:39:28.138+0000][125.377s][info][gc     ] GC(33) Concurrent Undo Cycle
+[2026-11-19T23:39:28.139+0000][125.378s][info][gc     ] GC(33) Concurrent Undo Cycle 0.885ms
+[2026-11-19T23:39:28.156+0000][125.396s][info][gc,heap] GC(34) Eden regions: 2->0(614)
+[2026-11-19T23:39:28.156+0000][125.396s][info][gc,heap] GC(34) Survivor regions: 2->1(79)
+[2026-11-19T23:39:28.156+0000][125.396s][info][gc,heap] GC(34) Old regions: 11->12
+[2026-11-19T23:39:28.156+0000][125.396s][info][gc,heap] GC(34) Archive regions: 2->2
+[2026-11-19T23:39:28.156+0000][125.396s][info][gc,heap] GC(34) Humongous regions: 558->518
+[2026-11-19T23:39:28.156+0000][125.396s][info][gc     ] GC(34) Pause Young (Concurrent Start) (G1 Humongous Allocation) 571M->530M(1280M) 2.725ms
+[2026-11-19T23:39:28.156+0000][125.396s][info][gc     ] GC(35) Concurrent Undo Cycle
+[2026-11-19T23:39:28.157+0000][125.397s][info][gc     ] GC(35) Concurrent Undo Cycle 0.861ms
+[2026-11-19T23:39:28.176+0000][125.415s][info][gc,heap] GC(36) Eden regions: 2->0(609)
+[2026-11-19T23:39:28.176+0000][125.415s][info][gc,heap] GC(36) Survivor regions: 1->1(77)
+[2026-11-19T23:39:28.176+0000][125.415s][info][gc,heap] GC(36) Old regions: 12->12
+[2026-11-19T23:39:28.176+0000][125.415s][info][gc,heap] GC(36) Archive regions: 2->2
+[2026-11-19T23:39:28.176+0000][125.415s][info][gc,heap] GC(36) Humongous regions: 556->524
+[2026-11-19T23:39:28.176+0000][125.415s][info][gc     ] GC(36) Pause Young (Concurrent Start) (G1 Humongous Allocation) 570M->536M(1280M) 1.268ms
+[2026-11-19T23:39:28.176+0000][125.415s][info][gc     ] GC(37) Concurrent Undo Cycle
+[2026-11-19T23:39:28.177+0000][125.416s][info][gc     ] GC(37) Concurrent Undo Cycle 0.828ms
+[2026-11-19T23:39:28.192+0000][125.432s][info][gc,heap] GC(38) Eden regions: 2->0(603)
+[2026-11-19T23:39:28.192+0000][125.432s][info][gc,heap] GC(38) Survivor regions: 1->1(77)
+[2026-11-19T23:39:28.192+0000][125.432s][info][gc,heap] GC(38) Old regions: 12->12
+[2026-11-19T23:39:28.192+0000][125.432s][info][gc,heap] GC(38) Archive regions: 2->2
+[2026-11-19T23:39:28.192+0000][125.432s][info][gc,heap] GC(38) Humongous regions: 562->530
+[2026-11-19T23:39:28.192+0000][125.432s][info][gc     ] GC(38) Pause Young (Concurrent Start) (G1 Humongous Allocation) 576M->542M(1280M) 1.189ms
+[2026-11-19T23:39:28.192+0000][125.432s][info][gc     ] GC(39) Concurrent Undo Cycle
+[2026-11-19T23:39:28.193+0000][125.433s][info][gc     ] GC(39) Concurrent Undo Cycle 0.885ms
+[2026-11-19T23:39:28.206+0000][125.445s][info][gc,heap] GC(40) Eden regions: 2->0(597)
+[2026-11-19T23:39:28.206+0000][125.445s][info][gc,heap] GC(40) Survivor regions: 1->1(76)
+[2026-11-19T23:39:28.206+0000][125.445s][info][gc,heap] GC(40) Old regions: 12->12
+[2026-11-19T23:39:28.206+0000][125.445s][info][gc,heap] GC(40) Archive regions: 2->2
+[2026-11-19T23:39:28.206+0000][125.445s][info][gc,heap] GC(40) Humongous regions: 560->536
+[2026-11-19T23:39:28.206+0000][125.445s][info][gc     ] GC(40) Pause Young (Concurrent Start) (G1 Humongous Allocation) 574M->548M(1280M) 1.084ms
+[2026-11-19T23:39:28.206+0000][125.445s][info][gc     ] GC(41) Concurrent Undo Cycle
+[2026-11-19T23:39:28.207+0000][125.446s][info][gc     ] GC(41) Concurrent Undo Cycle 0.849ms
+[2026-11-19T23:39:28.212+0000][125.451s][info][gc,heap] GC(42) Eden regions: 1->0(582)
+[2026-11-19T23:39:28.212+0000][125.451s][info][gc,heap] GC(42) Survivor regions: 1->1(75)
+[2026-11-19T23:39:28.212+0000][125.451s][info][gc,heap] GC(42) Old regions: 12->12
+[2026-11-19T23:39:28.212+0000][125.451s][info][gc,heap] GC(42) Archive regions: 2->2
+[2026-11-19T23:39:28.212+0000][125.451s][info][gc,heap] GC(42) Humongous regions: 560->552
+[2026-11-19T23:39:28.212+0000][125.451s][info][gc     ] GC(42) Pause Young (Concurrent Start) (G1 Humongous Allocation) 573M->564M(1280M) 1.217ms
+[2026-11-19T23:39:28.212+0000][125.451s][info][gc     ] GC(43) Concurrent Undo Cycle
+[2026-11-19T23:39:28.212+0000][125.452s][info][gc     ] GC(43) Concurrent Undo Cycle 0.658ms
+[2026-11-19T23:39:28.220+0000][125.460s][info][gc,heap] GC(44) Eden regions: 2->0(600)
+[2026-11-19T23:39:28.220+0000][125.460s][info][gc,heap] GC(44) Survivor regions: 1->1(73)
+[2026-11-19T23:39:28.220+0000][125.460s][info][gc,heap] GC(44) Old regions: 12->12
+[2026-11-19T23:39:28.220+0000][125.460s][info][gc,heap] GC(44) Archive regions: 2->2
+[2026-11-19T23:39:28.220+0000][125.460s][info][gc,heap] GC(44) Humongous regions: 558->534
+[2026-11-19T23:39:28.220+0000][125.460s][info][gc     ] GC(44) Pause Young (Concurrent Start) (G1 Humongous Allocation) 572M->546M(1280M) 0.906ms
+[2026-11-19T23:39:28.220+0000][125.460s][info][gc     ] GC(45) Concurrent Undo Cycle
+[2026-11-19T23:39:28.221+0000][125.460s][info][gc     ] GC(45) Concurrent Undo Cycle 0.706ms
+[2026-11-19T23:39:28.231+0000][125.470s][info][gc,heap] GC(46) Eden regions: 1->0(584)
+[2026-11-19T23:39:28.231+0000][125.470s][info][gc,heap] GC(46) Survivor regions: 1->1(76)
+[2026-11-19T23:39:28.231+0000][125.470s][info][gc,heap] GC(46) Old regions: 12->12
+[2026-11-19T23:39:28.231+0000][125.470s][info][gc,heap] GC(46) Archive regions: 2->2
+[2026-11-19T23:39:28.231+0000][125.470s][info][gc,heap] GC(46) Humongous regions: 558->550
+[2026-11-19T23:39:28.231+0000][125.470s][info][gc     ] GC(46) Pause Young (Concurrent Start) (G1 Humongous Allocation) 571M->562M(1280M) 1.039ms
+[2026-11-19T23:39:28.231+0000][125.470s][info][gc     ] GC(47) Concurrent Undo Cycle
+[2026-11-19T23:39:28.232+0000][125.471s][info][gc     ] GC(47) Concurrent Undo Cycle 0.962ms
+[2026-11-19T23:39:28.240+0000][125.480s][info][gc,heap] GC(48) Eden regions: 2->0(594)
+[2026-11-19T23:39:28.240+0000][125.480s][info][gc,heap] GC(48) Survivor regions: 1->1(74)
+[2026-11-19T23:39:28.240+0000][125.480s][info][gc,heap] GC(48) Old regions: 12->12
+[2026-11-19T23:39:28.240+0000][125.480s][info][gc,heap] GC(48) Archive regions: 2->2
+[2026-11-19T23:39:28.240+0000][125.480s][info][gc,heap] GC(48) Humongous regions: 564->540
+[2026-11-19T23:39:28.240+0000][125.480s][info][gc     ] GC(48) Pause Young (Concurrent Start) (G1 Humongous Allocation) 578M->552M(1280M) 1.023ms
+[2026-11-19T23:39:28.240+0000][125.480s][info][gc     ] GC(49) Concurrent Undo Cycle
+[2026-11-19T23:39:28.241+0000][125.481s][info][gc     ] GC(49) Concurrent Undo Cycle 0.810ms
+[2026-11-19T23:39:28.249+0000][125.489s][info][gc,heap] GC(50) Eden regions: 1->0(587)
+[2026-11-19T23:39:28.249+0000][125.489s][info][gc,heap] GC(50) Survivor regions: 1->1(75)
+[2026-11-19T23:39:28.249+0000][125.489s][info][gc,heap] GC(50) Old regions: 12->12
+[2026-11-19T23:39:28.249+0000][125.489s][info][gc,heap] GC(50) Archive regions: 2->2
+[2026-11-19T23:39:28.249+0000][125.489s][info][gc,heap] GC(50) Humongous regions: 556->548
+[2026-11-19T23:39:28.250+0000][125.489s][info][gc     ] GC(50) Pause Young (Concurrent Start) (G1 Humongous Allocation) 569M->560M(1280M) 0.953ms
+[2026-11-19T23:39:28.250+0000][125.489s][info][gc     ] GC(51) Concurrent Undo Cycle
+[2026-11-19T23:39:28.250+0000][125.490s][info][gc     ] GC(51) Concurrent Undo Cycle 0.820ms
+[2026-11-19T23:39:28.252+0000][125.491s][info][gc,heap] GC(52) Eden regions: 0->0(571)
+[2026-11-19T23:39:28.252+0000][125.491s][info][gc,heap] GC(52) Survivor regions: 1->1(74)
+[2026-11-19T23:39:28.252+0000][125.491s][info][gc,heap] GC(52) Old regions: 12->12
+[2026-11-19T23:39:28.252+0000][125.491s][info][gc,heap] GC(52) Archive regions: 2->2
+[2026-11-19T23:39:28.252+0000][125.491s][info][gc,heap] GC(52) Humongous regions: 564->564
+[2026-11-19T23:39:28.252+0000][125.492s][info][gc     ] GC(52) Pause Young (Concurrent Start) (G1 Humongous Allocation) 576M->576M(1280M) 0.744ms
+[2026-11-19T23:39:28.252+0000][125.492s][info][gc     ] GC(53) Concurrent Mark Cycle
+[2026-11-19T23:39:28.270+0000][125.509s][info][gc     ] GC(53) Pause Remark 616M->616M(1280M) 3.621ms
+[2026-11-19T23:39:28.276+0000][125.516s][info][gc     ] GC(53) Pause Cleanup 622M->622M(1280M) 0.151ms
+[2026-11-19T23:39:28.300+0000][125.539s][info][gc     ] GC(53) Concurrent Mark Cycle 47.909ms
+[2026-11-19T23:39:28.516+0000][125.756s][info][gc,heap] GC(54) Eden regions: 7->0(63)
+[2026-11-19T23:39:28.516+0000][125.756s][info][gc,heap] GC(54) Survivor regions: 1->1(72)
+[2026-11-19T23:39:28.516+0000][125.756s][info][gc,heap] GC(54) Old regions: 12->12
+[2026-11-19T23:39:28.516+0000][125.756s][info][gc,heap] GC(54) Archive regions: 2->2
+[2026-11-19T23:39:28.516+0000][125.756s][info][gc,heap] GC(54) Humongous regions: 1156->644
+[2026-11-19T23:39:28.516+0000][125.756s][info][gc     ] GC(54) Pause Young (Prepare Mixed) (G1 Humongous Allocation) 1174M->656M(1280M) 2.169ms
+[2026-11-19T23:39:28.692+0000][125.931s][info][gc,heap] GC(55) Eden regions: 3->0(413)
+[2026-11-19T23:39:28.692+0000][125.931s][info][gc,heap] GC(55) Survivor regions: 1->1(8)
+[2026-11-19T23:39:28.692+0000][125.931s][info][gc,heap] GC(55) Old regions: 12->12
+[2026-11-19T23:39:28.692+0000][125.931s][info][gc,heap] GC(55) Archive regions: 2->2
+[2026-11-19T23:39:28.692+0000][125.931s][info][gc,heap] GC(55) Humongous regions: 1130->722
+[2026-11-19T23:39:28.692+0000][125.931s][info][gc     ] GC(55) Pause Young (Mixed) (G1 Humongous Allocation) 1145M->734M(1280M) 2.640ms
+[2026-11-19T23:39:28.694+0000][125.933s][info][gc,heap] GC(56) Eden regions: 1->0(413)
+[2026-11-19T23:39:28.694+0000][125.933s][info][gc,heap] GC(56) Survivor regions: 1->1(52)
+[2026-11-19T23:39:28.694+0000][125.933s][info][gc,heap] GC(56) Old regions: 12->12
+[2026-11-19T23:39:28.694+0000][125.933s][info][gc,heap] GC(56) Archive regions: 2->2
+[2026-11-19T23:39:28.694+0000][125.933s][info][gc,heap] GC(56) Humongous regions: 730->722
+[2026-11-19T23:39:28.694+0000][125.933s][info][gc     ] GC(56) Pause Young (Concurrent Start) (G1 Humongous Allocation) 742M->734M(1280M) 1.033ms
+[2026-11-19T23:39:28.694+0000][125.933s][info][gc     ] GC(57) Concurrent Mark Cycle
+[2026-11-19T23:39:28.711+0000][125.951s][info][gc     ] GC(57) Pause Remark 795M->795M(1280M) 3.551ms
+[2026-11-19T23:39:28.718+0000][125.957s][info][gc     ] GC(57) Pause Cleanup 795M->795M(1280M) 0.126ms
+[2026-11-19T23:39:28.719+0000][125.958s][info][gc     ] GC(57) Concurrent Mark Cycle 24.804ms
+[2026-11-19T23:39:28.848+0000][126.088s][info][gc,heap] GC(58) Eden regions: 6->0(63)
+[2026-11-19T23:39:28.848+0000][126.088s][info][gc,heap] GC(58) Survivor regions: 1->1(52)
+[2026-11-19T23:39:28.848+0000][126.088s][info][gc,heap] GC(58) Old regions: 12->12
+[2026-11-19T23:39:28.848+0000][126.088s][info][gc,heap] GC(58) Archive regions: 2->2
+[2026-11-19T23:39:28.848+0000][126.088s][info][gc,heap] GC(58) Humongous regions: 1110->790
+[2026-11-19T23:39:28.848+0000][126.088s][info][gc     ] GC(58) Pause Young (Prepare Mixed) (G1 Humongous Allocation) 1127M->802M(1280M) 1.332ms
+[2026-11-19T23:39:28.961+0000][126.201s][info][gc,heap] GC(59) Eden regions: 3->0(305)
+[2026-11-19T23:39:28.961+0000][126.201s][info][gc,heap] GC(59) Survivor regions: 1->1(8)
+[2026-11-19T23:39:28.961+0000][126.201s][info][gc,heap] GC(59) Old regions: 12->12
+[2026-11-19T23:39:28.961+0000][126.201s][info][gc,heap] GC(59) Archive regions: 2->2
+[2026-11-19T23:39:28.961+0000][126.201s][info][gc,heap] GC(59) Humongous regions: 1108->828
+[2026-11-19T23:39:28.961+0000][126.201s][info][gc     ] GC(59) Pause Young (Mixed) (G1 Humongous Allocation) 1123M->840M(1280M) 2.048ms
+[2026-11-19T23:39:28.967+0000][126.207s][info][gc,heap] GC(60) Eden regions: 1->0(298)
+[2026-11-19T23:39:28.967+0000][126.207s][info][gc,heap] GC(60) Survivor regions: 1->1(39)
+[2026-11-19T23:39:28.967+0000][126.207s][info][gc,heap] GC(60) Old regions: 12->12
+[2026-11-19T23:39:28.967+0000][126.207s][info][gc,heap] GC(60) Archive regions: 2->2
+[2026-11-19T23:39:28.967+0000][126.207s][info][gc,heap] GC(60) Humongous regions: 836->836
+[2026-11-19T23:39:28.967+0000][126.207s][info][gc     ] GC(60) Pause Young (Concurrent Start) (G1 Humongous Allocation) 849M->848M(1280M) 1.010ms
+[2026-11-19T23:39:28.967+0000][126.207s][info][gc     ] GC(61) Concurrent Mark Cycle
+[2026-11-19T23:39:28.988+0000][126.228s][info][gc     ] GC(61) Pause Remark 903M->903M(1280M) 4.702ms
+[2026-11-19T23:39:28.995+0000][126.235s][info][gc     ] GC(61) Pause Cleanup 917M->917M(1280M) 0.092ms
+[2026-11-19T23:39:28.996+0000][126.235s][info][gc     ] GC(61) Concurrent Mark Cycle 28.569ms
+[2026-11-19T23:39:28.998+0000][126.238s][info][gc,heap] GC(62) Eden regions: 2->0(294)
+[2026-11-19T23:39:28.998+0000][126.238s][info][gc,heap] GC(62) Survivor regions: 1->1(38)
+[2026-11-19T23:39:28.998+0000][126.238s][info][gc,heap] GC(62) Old regions: 12->12
+[2026-11-19T23:39:28.998+0000][126.238s][info][gc,heap] GC(62) Archive regions: 2->2
+[2026-11-19T23:39:28.998+0000][126.238s][info][gc,heap] GC(62) Humongous regions: 904->840
+[2026-11-19T23:39:28.998+0000][126.238s][info][gc     ] GC(62) Pause Young (Concurrent Start) (G1 Humongous Allocation) 918M->852M(1280M) 1.197ms
+[2026-11-19T23:39:28.998+0000][126.238s][info][gc     ] GC(63) Concurrent Mark Cycle
+[2026-11-19T23:39:29.016+0000][126.255s][info][gc     ] GC(63) Pause Remark 891M->891M(1280M) 3.204ms
+[2026-11-19T23:39:29.025+0000][126.264s][info][gc     ] GC(63) Pause Cleanup 899M->899M(1280M) 0.091ms
+[2026-11-19T23:39:29.026+0000][126.265s][info][gc     ] GC(63) Concurrent Mark Cycle 27.340ms
+[2026-11-19T23:39:29.028+0000][126.268s][info][gc,heap] GC(64) Eden regions: 2->0(273)
+[2026-11-19T23:39:29.028+0000][126.268s][info][gc,heap] GC(64) Survivor regions: 1->1(37)
+[2026-11-19T23:39:29.028+0000][126.268s][info][gc,heap] GC(64) Old regions: 12->12
+[2026-11-19T23:39:29.028+0000][126.268s][info][gc,heap] GC(64) Archive regions: 2->2
+[2026-11-19T23:39:29.028+0000][126.268s][info][gc,heap] GC(64) Humongous regions: 902->862
+[2026-11-19T23:39:29.028+0000][126.268s][info][gc     ] GC(64) Pause Young (Concurrent Start) (G1 Humongous Allocation) 915M->874M(1280M) 1.069ms
+[2026-11-19T23:39:29.028+0000][126.268s][info][gc     ] GC(65) Concurrent Mark Cycle
+[2026-11-19T23:39:29.045+0000][126.284s][info][gc     ] GC(65) Pause Remark 890M->890M(1280M) 2.847ms
+[2026-11-19T23:39:29.051+0000][126.290s][info][gc     ] GC(65) Pause Cleanup 890M->890M(1280M) 0.107ms
+[2026-11-19T23:39:29.052+0000][126.291s][info][gc     ] GC(65) Concurrent Mark Cycle 23.546ms
+[2026-11-19T23:41:29.172+0000][246.411s][info][gc,heap] GC(66) Eden regions: 4->0(283)
+[2026-11-19T23:41:29.172+0000][246.411s][info][gc,heap] GC(66) Survivor regions: 1->1(35)
+[2026-11-19T23:41:29.172+0000][246.411s][info][gc,heap] GC(66) Old regions: 12->12
+[2026-11-19T23:41:29.172+0000][246.411s][info][gc,heap] GC(66) Archive regions: 2->2
+[2026-11-19T23:41:29.172+0000][246.411s][info][gc,heap] GC(66) Humongous regions: 876->852
+[2026-11-19T23:41:29.172+0000][246.411s][info][gc     ] GC(66) Pause Young (Concurrent Start) (G1 Humongous Allocation) 892M->864M(1280M) 1.145ms
+[2026-11-19T23:41:29.172+0000][246.411s][info][gc     ] GC(67) Concurrent Mark Cycle
+[2026-11-19T23:41:29.190+0000][246.430s][info][gc     ] GC(67) Pause Remark 903M->897M(1280M) 2.898ms
+[2026-11-19T23:41:29.196+0000][246.436s][info][gc     ] GC(67) Pause Cleanup 897M->897M(1280M) 0.090ms
+[2026-11-19T23:41:29.197+0000][246.436s][info][gc     ] GC(67) Concurrent Mark Cycle 24.969ms

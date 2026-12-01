@@ -1,0 +1,9 @@
+═══ episode A1-ep01 arm=A1 K=12 warm=20000 ═══
+[R] cache reset: {'cached': 0, 'bytes': 0}
+[F] filled: 83 entries
+[W] 5000/20000 (5s)
+[W] 10000/20000 (9s)
+[W] 15000/20000 (12s)
+[W] 20000/20000 (16s)
+[A0] drop=f71 shape=pad2 trig=HTTP 500 (c 1->1)
+[A1] drop=f72 shape=pad2 trig=HTTP 500 (c 1->1)

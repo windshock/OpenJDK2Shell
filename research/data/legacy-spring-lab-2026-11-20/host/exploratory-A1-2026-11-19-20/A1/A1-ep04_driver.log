@@ -1,0 +1,11 @@
+═══ episode A1-ep04 arm=A1 K=12 warm=20000 ═══
+[R] cache reset: {'cached': 0, 'bytes': 0}
+[F] filled: 142 entries
+[W] 5000/20000 (4s)
+[W] 10000/20000 (8s)
+[W] 15000/20000 (11s)
+[W] 20000/20000 (14s)
+[A0] drop=f71 shape=pad2 trig=HTTP 500 (c 28->28)
+[A1] drop=f72 shape=pad2 trig=HTTP 500 (c 29->29)
+★★★ JVM DIED (attempt 1, cycle 0) ★★★
+═══ episode A1-ep04 END crash=1 disclosed=0 ═══

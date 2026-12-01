@@ -1,0 +1,8 @@
+Creating support/demos/image/jfc/TransparentRuler/TransparentRuler.jar
+Creating jdk.jlink.jmod
+Creating java.base.jmod
+Creating jdk image
+Creating CDS archive for jdk image
+Creating CDS-NOCOOPS archive for jdk image
+Stopping sjavac server
+Finished building target 'images' in configuration 'ga'

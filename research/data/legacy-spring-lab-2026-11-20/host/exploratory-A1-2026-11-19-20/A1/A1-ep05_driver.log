@@ -1,0 +1,20 @@
+═══ episode A1-ep05 arm=A1 K=12 warm=20000 ═══
+[R] cache reset: {'cached': 0, 'bytes': 0}
+[F] filled: 142 entries
+[W] 5000/20000 (4s)
+[W] 10000/20000 (8s)
+[W] 15000/20000 (11s)
+[W] 20000/20000 (14s)
+[A0] drop=f71 shape=pad2 trig=HTTP 500 (c 28->28)
+[A1] drop=f72 shape=pad2 trig=HTTP 500 (c 29->29)
+[A2] drop=f73 shape=pad2 trig=HTTP 500 (c 30->30)
+[A3] drop=f74 shape=pad2 trig=HTTP 500 (c 30->31)
+[A4] drop=f75 shape=pad2 trig=HTTP 500 (c 32->32)
+[A5] drop=f76 shape=pad2 trig=HTTP 500 (c 32->33)
+[A6] drop=f77 shape=pad2 trig=HTTP 500 (c 34->34)
+[A7] drop=f78 shape=pad2 trig=HTTP 500 (c 35->35)
+[A8] drop=f79 shape=pad2 trig=HTTP 500 (c 36->37)
+[A9] drop=f80 shape=pad2 trig=HTTP 500 (c 38->38)
+[A10] drop=f81 shape=pad2 trig=HTTP 500 (c 39->39)
+[A11] drop=f82 shape=pad2 trig=HTTP 500 (c 40->40)
+═══ episode A1-ep05 END crash=0 disclosed=0 ═══

@@ -1,0 +1,146 @@
+diff --git a/exploit/spring_lab.sh b/exploit/spring_lab.sh
+index 9dd64c9..48af11f 100755
+--- a/exploit/spring_lab.sh
++++ b/exploit/spring_lab.sh
+@@ -1,6 +1,12 @@
+ #!/bin/bash
+ # Persistent Spring lab — victim stays UP across experiments (build/warmup paid ONCE)
+-# usage: ./spring_lab.sh deploy|scan <shape:pad2|pad1>|diag|state|teardown [args...]
++# usage: ./spring_lab.sh deploy [A1|A2|A3|A4]|scan <shape:pad2|pad1>|diag|state|teardown [args...]
++#   A1 취약 (temurin 17.0.8, intrinsic ON)          — Phase 1 실험 A arm
++#   A2 패치 (/share/jdk1721 자체빌드 17.0.21.1-ga)  — JDK는 deploy 후 오케스트레이터가 복사
++#   A3 완화 (17.0.8 + -XX:-UseBASE64Intrinsics)
++#   A4 대조 (17.0.8, 동일 부하·정상 b64만 — 트리거 내용은 experiment.py가 판별)
++# RESEARCH-PLAN-2026-11-19 §1 P0-1/P0-2: supervisor 루프 (java 사망 → 컨테이너 내 즉시
++# 재시작, 종료코드 /share/last_exit 기록, episode_log 타임스탬프) — sleep infinity 폐기.
+ set -u
+ cd "$(dirname "$0")"
+ export KUBECONFIG="${KUBECONFIG:-$(dirname "$0")/../kube/dfirtx-dev.conf}"
+@@ -9,12 +15,15 @@ NODE=dfirtx-worker-dev01
+ 
+ case "${1:-deploy}" in
+ deploy)
++  ARM="${2:-A1}"
++  case "$ARM" in A1|A2|A3|A4) ;; *) echo "arm must be A1|A2|A3|A4"; exit 1;; esac
+   kubectl delete ns $NS --ignore-not-found --timeout=90s >/dev/null 2>&1
+   kubectl create ns $NS >/dev/null || exit 1
+   kubectl -n $NS create cm app-src --from-file=pom.xml=../ops/spring_app/pom.xml >/dev/null
+   kubectl -n $NS create cm app-java --from-file=AvatarApp.java=../ops/spring_app/src/main/java/lab/AvatarApp.java >/dev/null
+   kubectl -n $NS create cm scan-py --from-file=scan.py=../ops/spring_lab_scan.py >/dev/null
+   kubectl -n $NS create cm campaign-py --from-file=campaign.py=../ops/spring_lab_campaign.py >/dev/null
++  kubectl -n $NS create cm experiment-py --from-file=experiment.py=../ops/spring_lab_experiment.py >/dev/null
+   kubectl -n $NS create cm c2-server --from-file=c2_server.py=../ops/c2_server.py >/dev/null
+   kubectl -n $NS create cm agent-template --from-file=agent_template.java=../ops/agent_template.java >/dev/null
+   kubectl -n $NS create cm stubs \
+@@ -22,27 +31,58 @@ deploy)
+     --from-file=AbstractTranslet.java=../ops/stubs/com/sun/org/apache/xalan/internal/xsltc/runtime/AbstractTranslet.java \
+     --from-file=DTMAxisIterator.java=../ops/stubs/com/sun/org/apache/xml/internal/dtm/DTMAxisIterator.java \
+     --from-file=SerializationHandler.java=../ops/stubs/com/sun/org/apache/xml/internal/serializer/SerializationHandler.java >/dev/null
+-  cat <<YAML | kubectl apply -f - >/dev/null
++  cat <<'YAML' | sed "s/__ARM__/$ARM/" | kubectl apply -f - >/dev/null
+ apiVersion: v1
+ kind: Pod
+-metadata: {name: lab, namespace: $NS, labels: {app: lab}}
++metadata: {name: lab, namespace: spring-lab, labels: {app: lab}}
+ spec:
+-  nodeName: $NODE
++  nodeName: dfirtx-worker-dev01
+   restartPolicy: Always
+   shareProcessNamespace: true
+   containers:
+   - name: app
+     image: eclipse-temurin:17.0.8_7-jdk-jammy
+-    command: ["/bin/bash","-c",
+-      "apt-get update -qq >/dev/null 2>&1; apt-get install -y -qq maven >/dev/null 2>&1; mkdir -p /build/src/main/java/lab && cp /v/pom.xml /build/ && cp /v/AvatarApp.java /build/src/main/java/lab/ && cd /build && mvn -q -B package -DskipTests 2>&1 | tail -3 && java --add-opens java.xml/com.sun.org.apache.xalan.internal.xsltc.trax=ALL-UNNAMED --add-opens java.xml/com.sun.org.apache.xalan.internal.xsltc.runtime=ALL-UNNAMED --add-opens java.xml/com.sun.org.apache.xml.internal.dtm=ALL-UNNAMED --add-opens java.xml/com.sun.org.apache.xml.internal.serializer=ALL-UNNAMED -Xms1280m -Xmx1280m -Xlog:gc:file=/share/gc.log -XX:ErrorFile=/share/hs_err_pid%p.log -jar target/avatar-svc-1.0.jar 2>&1 | grep -vE 'Initializing|Completed init'; echo VEXIT=\$?; sleep infinity"]
++    env: [{name: ARM, value: "__ARM__"}]
++    command: ["/bin/bash","-c"]
++    args:
++    - |
++      set -u
++      if [ "$ARM" = "A2" ]; then
++        until [ -x /share/jdk1721/jdk/bin/java ]; do echo "APP-WAITING-JDK1721"; sleep 5; done
++        JAVA_BIN=/share/jdk1721/jdk/bin/java
++      else
++        JAVA_BIN=/opt/java/openjdk/bin/java
++      fi
++      apt-get update -qq >/dev/null 2>&1; apt-get install -y -qq maven >/dev/null 2>&1
++      mkdir -p /build/src/main/java/lab && cp /v/pom.xml /build/ && cp /v/AvatarApp.java /build/src/main/java/lab/
++      cd /build && mvn -q -B package -DskipTests 2>&1 | tail -3
++      XFLAGS=""
++      [ "$ARM" = "A3" ] && XFLAGS="-XX:-UseBASE64Intrinsics"
++      echo "APP-SUPERVISOR-START arm=$ARM java_bin=$JAVA_BIN"
++      "$JAVA_BIN" -version 2>&1 | head -2
++      while true; do
++        GCLOG="/share/gc_$(date -u +%Y%m%dT%H%M%SZ).log"
++        echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) jvm_start gclog=$GCLOG arm=$ARM" >> /share/episode_log.txt
++        "$JAVA_BIN" --add-opens java.xml/com.sun.org.apache.xalan.internal.xsltc.trax=ALL-UNNAMED \
++          --add-opens java.xml/com.sun.org.apache.xalan.internal.xsltc.runtime=ALL-UNNAMED \
++          --add-opens java.xml/com.sun.org.apache.xml.internal.dtm=ALL-UNNAMED \
++          --add-opens java.xml/com.sun.org.apache.xml.internal.serializer=ALL-UNNAMED \
++          -Xms1280m -Xmx1280m -Xlog:gc,gc+heap=info:file=$GCLOG:time,uptime,level,tags \
++          -XX:ErrorFile=/share/hs_err_pid%p.log $XFLAGS \
++          -jar target/avatar-svc-1.0.jar 2>&1 | grep -vE 'Initializing|Completed init'
++        rc=${PIPESTATUS[0]}
++        echo "$rc" > /share/last_exit
++        echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) java_exit=$rc arm=$ARM" >> /share/episode_log.txt
++        sleep 2
++      done
+     resources: {limits: {cpu: "3", memory: 3Gi}}
+-    volumeMounts: [{name: v, mountPath: /v}, {name: share, mountPath: /share}]
++    volumeMounts: [{name: v, mountPath: /v}, {name: share, mountPath: /share}, {name: tmp, mountPath: /tmp}]
+   - name: attacker
+     image: eclipse-temurin:17.0.8_7-jdk-jammy
+     command: ["/bin/bash","-c",
+       "apt-get update -qq >/dev/null 2>&1; apt-get install -y -qq python3 >/dev/null 2>&1; echo ATTACKER-READY; sleep infinity"]
+     resources: {limits: {cpu: "1", memory: 1Gi}}
+-    volumeMounts: [{name: v, mountPath: /v}, {name: share, mountPath: /share}]
++    volumeMounts: [{name: v, mountPath: /v}, {name: share, mountPath: /share}, {name: tmp, mountPath: /tmp}]
+   volumes:
+   - name: v
+     projected:
+@@ -51,17 +91,28 @@ spec:
+       - {configMap: {name: app-java}}
+       - {configMap: {name: scan-py}}
+       - {configMap: {name: campaign-py}}
++      - {configMap: {name: experiment-py}}
+       - {configMap: {name: c2-server}}
+       - {configMap: {name: agent-template}}
+       - {configMap: {name: stubs}}
+   - name: share
+     emptyDir: {}
++  # 동일 /tmp emptyDir — JVM attach 소켓(/tmp/.java_pidN)을 두 컨테이너가 공유해
++  # attacker의 jcmd(VM.version·GC.heap_info)가 app JVM에 attach 가능 (계측 P0)
++  - name: tmp
++    emptyDir: {}
+ YAML
+   echo "deployed — wait for READY:"
+   for i in $(seq 1 120); do
+-    if kubectl -n $NS logs lab -c attacker 2>/dev/null | grep -q ATTACKER-READY \
+-       && kubectl -n $NS exec lab -c app -- curl -sf -m 3 http://127.0.0.1:8080/api/status >/dev/null 2>&1; then
+-      echo "LAB-READY"; exit 0
++    if kubectl -n $NS logs lab -c attacker 2>/dev/null | grep -q ATTACKER-READY; then
++      if kubectl -n $NS exec lab -c app -- curl -sf -m 3 http://127.0.0.1:8080/api/status >/dev/null 2>&1; then
++        echo "LAB-READY"; exit 0
++      fi
++      # A2: supervisor가 JDK 주입을 대기 중 — deploy 성공(코드 2), READY는 오케스트레이터가
++      # JDK 복사 후 자체 대기. (deploy의 READY 대기로는 A2가 20분 타임아웃·교착된다)
++      if kubectl -n $NS logs lab -c app 2>/dev/null | grep -q APP-WAITING-JDK1721; then
++        echo "LAB-DEPLOYED-AWAITING-JDK"; exit 2
++      fi
+     fi
+     sleep 10
+   done
+diff --git a/ops/spring_lab_campaign.py b/ops/spring_lab_campaign.py
+index 39336a5..8d62546 100644
+--- a/ops/spring_lab_campaign.py
++++ b/ops/spring_lab_campaign.py
+@@ -139,7 +139,8 @@ def main():
+         time.sleep(2)
+     print("[C] cycles %d -> %d" % (c0, cycles()), flush=True)
+ 
+-    tb = pad_body(b"==")
++    shape = "pad1" if (st.get("attempt", 0) % 2) else "pad2"   # alternate: two rotations
++    tb = pad_body(b"==" if shape == "pad2" else b"=")
+     code, body, _ = req("POST", "/api/avatar?id=trig_c%d" % c0, tb, timeout=120)
+     print("[T] trigger -> HTTP %s %s" % (code, body[:70].decode("latin-1")), flush=True)
+     print("[H] heap:", heap_info().replace("\n", " | ")[:300], flush=True)
