@@ -2,7 +2,7 @@
 
 > **상태 (11/23 17:10):** 트랙 C·D, Phase 0, 실험 A·B 완료 → `research/RESULTS-2026-11-23.md` (A causal supported / B INCONCLUSIVE). Phase 3 미착수 (PI 결정)
 >
-> **갱신 (12/01):** 후속 판 v2.1 `RESEARCH-PLAN-2026-12-01.md` — Issue #2(판정 오라클)·#3(공개 PoC 교차검증) 반영, Issue #1 PI 미결 사항 정리. 이 판의 §7 E-3은 v2.1 X-1로, E-1·E-2는 PI-3으로 이관.
+> **갱신 (12/02):** 후속 판 v2.2 `RESEARCH-PLAN-2026-12-01.md` — Issue #2(판정 오라클)·#3(공개 PoC 교차검증) 반영, PI 미결 사항 정리, 12/02 메타-회고 반영. 이 판의 §7 E-3은 v2.2 X-1로, E-1·E-2는 PI-3으로 이관.
 
 v1.0(`RESEARCH-PLAN-2026-11-19.md`)을 **대체하지 않고 확장**한다. v1.0의 범위 선언·사전등록 지표(Brier)·
 episode 단위 분할·게이트는 그대로 상속한다. v1.0 파일은 이력으로 보존한다.
