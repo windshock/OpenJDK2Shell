@@ -1,20 +1,20 @@
 # OpenJDK2Shell — Java4Shell (CVE-2026-114938) 분석·실증·대응 랩
 
-작성일: 2026-11-17 · 최종 갱신: 2026-11-25 · 담당: windshock <windshock@gmail.com>
+작성일: 2026-11-17 · 최종 갱신: 2026-12-02 · 담당: windshock <windshock@gmail.com>
 
 NCSC 공지(2026-11-16, "OpenJDK Java 17.0.6 이상, 인증 없는 RCE, CVSS 9.2") 대응으로 시작한 저장소다.
 취약점 분석 → 원격 재현 → E2E 익스플로잇 체인 → 관제 공유 자료·대응 가이드까지 담고 있다.
 처음(11/17)에는 패치 공개 감시 환경이었다. 패치는 17.0.21.1로 공개됐고, 현재 판정은 아래 표가 최신이다.
 
-## 결과 분류 (2026-11-25 — 이 표가 최신 판정)
+## 결과 분류 (2026-12-02 — 이 표가 최신 판정)
 
-| 범주 | 이 저장소의 판정 | 근거 |
-|---|---|---|
-| Java4Shell OOB 쓰기 | **실측** — 인접 객체 헤더 손상 관측, 완화·수정 빌드에서 CLEAN | `OOB-OBSERVATION-2026-11-18.md`, `CORRECTION-3.md`, `research/mechanism/MECH-RESULTS.md` |
-| Java4Shell → JVM 크래시 (DoS) | **실측 + 인과 확인** — 취약 6/10 vs 패치·완화·정상 입력 0/10. 실앱(HBase REST) JVM 크래시 2회 | `research/RESULTS-2026-11-23.md`, `exploit/E2E-EXPLOIT-SUITE.md` 체인 3·4 |
-| Java4Shell → 정보 유출 | **실측(랩 모델, 11/24)** — 손상된 length로 힙 449 MiB를 읽어 인접하지 않은 객체의 ops 세션 토큰 회수. 실앱 대상 아님 | `exploit/E2E-EXPLOIT-SUITE.md` 체인 5 |
-| Java4Shell → 코드 실행 (RCE) | **실측(랩 모델, 11/24~25)** — 두 경로. ① 메모리 손상만(체인 6): 피해자의 `Method.invoke`를 `Runtime.exec`로 바꿔 호출 — JDK 17 + CDS 기본 아카이브에서 빌드 상수 없이 11/11, 한 번도 재지 않은 빌드(17.0.18·17.0.19) 포함. ② 앱 로직 승격(체인 5): OOB 읽기로 ops 토큰을 회수해 토큰 보호 exec 인터페이스 호출 — 취약 JDK 17/17(11/24), 11/25 추가 19회 전부 성공. 실앱 대상 아님. 외부 보고는 REPORTED (Calif·Hadrian·VulnCheck) | `exploit/E2E-EXPLOIT-SUITE.md` 체인 5·6, `CORRECTION-3.md` C-7 |
-| 역직렬화 체인 (RMI/LDAP → TemplatesImpl) 코드 실행 | **실측** — 단 CVE-2026-114938과 **별개**, serialFilter=null·add-opens/exports 조건 | `exploit/E2E-EXPLOIT-SUITE.md` 체인 1·2·1+ |
+| 범주 | 등급 (Issue #3 용어) | 이 저장소의 판정 | 근거 |
+|---|---|---|---|
+| Java4Shell OOB 쓰기 | `MEMORY_CORRUPTION` | **실측** — 인접 객체 헤더 손상 관측, 완화·수정 빌드에서 CLEAN | `OOB-OBSERVATION-2026-11-18.md`, `CORRECTION-3.md`, `research/mechanism/MECH-RESULTS.md` |
+| Java4Shell → JVM 크래시 (DoS) | `LAB_DOS` (제안) · `REAL_APP_DOS` | **실측 + 인과 확인** — 취약 6/10 vs 패치·완화·정상 입력 0/10. 실앱(HBase REST, 격리망) JVM 크래시 2회 — 대조 실행 없음 | `research/RESULTS-2026-11-23.md`, `exploit/E2E-EXPLOIT-SUITE.md` 체인 3·4 |
+| Java4Shell → 정보 유출 | `LAB_INFOLEAK` | **실측(랩 모델, 11/24)** — 손상된 length로 힙 449 MiB를 읽어 인접하지 않은 객체의 ops 세션 토큰 회수. 실앱 대상 아님 | `exploit/E2E-EXPLOIT-SUITE.md` 체인 5 |
+| Java4Shell → 코드 실행 (RCE) | `LAB_RCE_JVM_PRIMITIVE` (체인 6) · `LAB_RCE_APP_SINK` (체인 5) | **실측(랩 모델, 11/24~25)** — 두 경로. ① 메모리 손상만(체인 6): 피해자의 `Method.invoke`를 `Runtime.exec`로 바꿔 호출 — JDK 17 네 빌드 + CDS 기본 아카이브에서 빌드 상수 없이(`--runtime-pick oracle`) 11/11, 한 번도 재지 않은 빌드(17.0.18·17.0.19) 포함. ② 앱 로직 승격(체인 5): OOB 읽기로 ops 토큰을 회수해 토큰 보호 exec 인터페이스 호출. 빌드·CDS 조건별 성공 수는 `research/PUBLIC-POC-CROSSCHECK-2026-12-02.md` §5 — JDK 17 네 빌드 + CDS 기본에서 체인 5 30/30, 체인 6 21회 성공 (빌드 상수 방식 10/10, oracle 방식 11/11). CDS를 끄면 체인 6은 10회 중 1회. 판정 오라클 보강 전의 수치다(Issue #2). 실앱 대상 아님. 외부 보고는 REPORTED (Calif·Hadrian·VulnCheck) | `exploit/E2E-EXPLOIT-SUITE.md` 체인 5·6, `CORRECTION-3.md` C-7 |
+| 역직렬화 체인 (RMI/LDAP → TemplatesImpl) 코드 실행 | (별개 취약점 — 이 용어표 밖) | **실측** — 단 CVE-2026-114938과 **별개**, serialFilter=null·add-opens/exports 조건 | `exploit/E2E-EXPLOIT-SUITE.md` 체인 1·2·1+ |
 
 ### 범위와 한계
 
@@ -108,6 +108,8 @@ AVX-512 VBMI CPU 노드와 kubectl 접속 설정(저장소 미포함)이 필요�
 | `CORRECTION.md` ~ `CORRECTION-3.md` | 정오표 — 과장 주장 정정 이력 |
 | `OOB-OBSERVATION-2026-11-18.md` | OOB 직접 관측 보고서 — 메커니즘·레시피·매트릭스 |
 | `research/RESULTS-2026-11-23.md` | DoS 인과 실험 결과 (사전등록 기반) |
+| `research/PUBLIC-POC-CROSSCHECK-2026-12-02.md` | 공개 PoC 8건 교차검증 — 등급·대조군·선행연구 비교·체인 5·6 조건별 일반화 표 |
+| `META-REFLECTION-2026-12-02.md` | 메타-회고 (six-lens 모드 5) — 라운드 전체의 반복 미스·미닫힌 트랙·게이트 판정 |
 | `exploit/E2E-EXPLOIT-SUITE.md` | E2E 익스플로잇 아키텍처 — 체인 1~6, 결과·전제·한계 |
 | `DEFENDER-GUIDE.md` | 대응 가이드 (v6) — 완화·탐지 신호, 코드 실행 단계의 지표와 적용 범위 |
 | `MONITORING-CHECKLIST-2026-11-25.md` | 인프라·관제용 체크리스트 — 우선순위·한 실행의 요청 순서·수집 시 주의 |
