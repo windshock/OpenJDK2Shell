@@ -1,0 +1,53 @@
+{
+  "experiment_id": "META-2026-12-02-RERUN-MAIN-2026-11-23",
+  "hypothesis_id": "EXP-A-CRASH-CAUSALITY",
+  "source_commit": "3e4d3c7805fe0af957fd0a61eb102312c0a950ac",
+  "competing_hypotheses": [
+    "H0_crash_not_caused_by_base64_intrinsic_path",
+    "H1_base64_intrinsic_path_necessary_for_crash_in_this_lab"
+  ],
+  "predictions_before_run": {
+    "H0_crash_not_caused_by_base64_intrinsic_path": "A1 crash-episode count is not higher than A2/A3/A4 (prereg PREREG-2026-11-23 section 5, locked at 5fbe402 before data collection).",
+    "H1_base64_intrinsic_path_necessary_for_crash_in_this_lab": "A1 shows crash episodes while A3 (same binary, -XX:-UseBASE64Intrinsics), A2 (patched release) and A4 (control input) show none."
+  },
+  "predictions_frozen_before_run": false,
+  "query": {
+    "mode": "measurement_calibration",
+    "replay_manifest_sha256": "d1f5d7fe2a933c7990e6383fd67b1a2fe8c7cb28f8480a5d33ad501106acc039",
+    "suffix": []
+  },
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "NOT_TESTED",
+    "G6": "NOT_TESTED"
+  },
+  "outcome": {
+    "classification": "valid_distinguished",
+    "evidence_refs": [
+      "research/data/main-2026-11-23/attempts_merged.jsonl (462 rows, sha256 d1f5d7fe2a933c7990e6383fd67b1a2fe8c7cb28f8480a5d33ad501106acc039)",
+      "research/analysis/analyze.py@03c12ea re-run output: research/meta-reflection-2026-12-02/analyze_rerun.md",
+      "research/data/main-2026-11-23/*/ep/main-b{01,02,05,07,08,09}-A1/stdout.log(.gz): JVM fatal error blocks (6); none in A2/A3/A4 or surviving A1 episodes",
+      "research/RESULTS-2026-11-23.md sections 1-2"
+    ],
+    "note": "Reviewer re-ran the committed analysis on the committed raw data: A1 6/10, A2/A3/A4 0/10, Fisher one-sided p=0.005418, Holm 0.01625, LOEO Brier H0 0.0930 / H1 0.0912, experiment B INCONCLUSIVE (6 positives < 8). The reviewer had already read the reported results before re-running, so this is an artifact-level reproduction of the analysis, not an independent replication of the experiment (G5 NOT_TESTED). The six hs_err files named in the crash rows are not committed (.gitignore hs_err_pid*.log); si_code and thread names are therefore unverified from the repository. predictions_frozen_before_run is false for this re-run; the frozen predictions are those of PREREG-2026-11-23."
+  },
+  "model_update": {
+    "approved": false,
+    "previous_version": "RESULTS-2026-11-23@69583a0",
+    "new_version": "RESULTS-2026-11-23@69583a0",
+    "witness_ref": null
+  },
+  "next_query_reason": "No new query from this reproduction. Open items are recorded in the meta-reflection report: commit or mark unverified the six hs_err files, and resolve Issue #1 PI decisions.",
+  "conclusion_scope": "lab-proven",
+  "target_premises": {
+    "single_app_spring_tomcat": true,
+    "g1_heap_1280m": true,
+    "jdk_17.0.21_plus_9": true,
+    "real_deployment_conditions_confirmed": false
+  },
+  "claimed_algorithm_effect": false,
+  "treatment_activated": true
+}
