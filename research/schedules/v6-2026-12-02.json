@@ -1,0 +1,933 @@
+{
+ "run_id": "v6-2026-12-02",
+ "seed": 20261202,
+ "blocks": 10,
+ "n_per_cell": 10,
+ "unit": "one run = fresh victim pod/JVM (exploit/j4s_rce.sh <mode> 1), verdict by exploit/verdict.py",
+ "images": {
+  "vuln": {
+   "image": "eclipse-temurin:17.0.21_9-jdk-jammy",
+   "digest": "sha256:acf46b4e646df812fd95c54669bc80d44acef68f0bde1dd420ea47897de0d637"
+  },
+  "mitig": {
+   "image": "eclipse-temurin:17.0.21_9-jdk-jammy",
+   "digest": "sha256:acf46b4e646df812fd95c54669bc80d44acef68f0bde1dd420ea47897de0d637"
+  },
+  "patched": {
+   "image": "eclipse-temurin:17.0.21.1_2-jdk-jammy",
+   "digest": "sha256:39a7842fefd685466676073a9507666c82e983af8936551c8c3cf825442a123a"
+  }
+ },
+ "victim_flags": {
+  "vuln": "-Xms2g -Xmx2g -XX:G1HeapRegionSize=1m -Xlog:gc:file=/tmp/gc.log",
+  "mitig": "-Xms2g -Xmx2g -XX:G1HeapRegionSize=1m -Xlog:gc:file=/tmp/gc.log -XX:-UseBASE64Intrinsics",
+  "patched": "-Xms2g -Xmx2g -XX:G1HeapRegionSize=1m -Xlog:gc:file=/tmp/gc.log"
+ },
+ "cells": {
+  "c5": "chain 5 (token \u2192 /ops/exec)",
+  "c6o": "chain 6, Runtime found by asking the victim",
+  "c6b": "chain 6, Runtime found by build constants"
+ },
+ "entries": [
+  {
+   "id": "v6-b01-mitig-c5",
+   "block": 1,
+   "seq": 1,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b01-patched-c5",
+   "block": 1,
+   "seq": 2,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b01-patched-c6b",
+   "block": 1,
+   "seq": 3,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b01-patched-c6o",
+   "block": 1,
+   "seq": 4,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b01-vuln-c6o",
+   "block": 1,
+   "seq": 5,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b01-mitig-c6b",
+   "block": 1,
+   "seq": 6,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b01-vuln-c5",
+   "block": 1,
+   "seq": 7,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b01-mitig-c6o",
+   "block": 1,
+   "seq": 8,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b01-vuln-c6b",
+   "block": 1,
+   "seq": 9,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b02-vuln-c6o",
+   "block": 2,
+   "seq": 1,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b02-mitig-c6b",
+   "block": 2,
+   "seq": 2,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b02-patched-c5",
+   "block": 2,
+   "seq": 3,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b02-vuln-c6b",
+   "block": 2,
+   "seq": 4,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b02-patched-c6b",
+   "block": 2,
+   "seq": 5,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b02-patched-c6o",
+   "block": 2,
+   "seq": 6,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b02-mitig-c5",
+   "block": 2,
+   "seq": 7,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b02-mitig-c6o",
+   "block": 2,
+   "seq": 8,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b02-vuln-c5",
+   "block": 2,
+   "seq": 9,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b03-mitig-c6b",
+   "block": 3,
+   "seq": 1,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b03-patched-c6o",
+   "block": 3,
+   "seq": 2,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b03-mitig-c5",
+   "block": 3,
+   "seq": 3,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b03-patched-c5",
+   "block": 3,
+   "seq": 4,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b03-patched-c6b",
+   "block": 3,
+   "seq": 5,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b03-vuln-c5",
+   "block": 3,
+   "seq": 6,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b03-mitig-c6o",
+   "block": 3,
+   "seq": 7,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b03-vuln-c6o",
+   "block": 3,
+   "seq": 8,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b03-vuln-c6b",
+   "block": 3,
+   "seq": 9,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b04-mitig-c6b",
+   "block": 4,
+   "seq": 1,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b04-vuln-c5",
+   "block": 4,
+   "seq": 2,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b04-patched-c6b",
+   "block": 4,
+   "seq": 3,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b04-vuln-c6b",
+   "block": 4,
+   "seq": 4,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b04-mitig-c6o",
+   "block": 4,
+   "seq": 5,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b04-mitig-c5",
+   "block": 4,
+   "seq": 6,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b04-vuln-c6o",
+   "block": 4,
+   "seq": 7,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b04-patched-c5",
+   "block": 4,
+   "seq": 8,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b04-patched-c6o",
+   "block": 4,
+   "seq": 9,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b05-mitig-c6b",
+   "block": 5,
+   "seq": 1,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b05-mitig-c6o",
+   "block": 5,
+   "seq": 2,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b05-vuln-c5",
+   "block": 5,
+   "seq": 3,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b05-patched-c6o",
+   "block": 5,
+   "seq": 4,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b05-vuln-c6o",
+   "block": 5,
+   "seq": 5,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b05-patched-c6b",
+   "block": 5,
+   "seq": 6,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b05-mitig-c5",
+   "block": 5,
+   "seq": 7,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b05-vuln-c6b",
+   "block": 5,
+   "seq": 8,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b05-patched-c5",
+   "block": 5,
+   "seq": 9,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b06-mitig-c6b",
+   "block": 6,
+   "seq": 1,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b06-mitig-c6o",
+   "block": 6,
+   "seq": 2,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b06-vuln-c5",
+   "block": 6,
+   "seq": 3,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b06-patched-c5",
+   "block": 6,
+   "seq": 4,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b06-vuln-c6b",
+   "block": 6,
+   "seq": 5,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b06-mitig-c5",
+   "block": 6,
+   "seq": 6,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b06-vuln-c6o",
+   "block": 6,
+   "seq": 7,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b06-patched-c6b",
+   "block": 6,
+   "seq": 8,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b06-patched-c6o",
+   "block": 6,
+   "seq": 9,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b07-vuln-c5",
+   "block": 7,
+   "seq": 1,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b07-mitig-c6b",
+   "block": 7,
+   "seq": 2,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b07-vuln-c6o",
+   "block": 7,
+   "seq": 3,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b07-patched-c6o",
+   "block": 7,
+   "seq": 4,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b07-patched-c5",
+   "block": 7,
+   "seq": 5,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b07-vuln-c6b",
+   "block": 7,
+   "seq": 6,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b07-mitig-c5",
+   "block": 7,
+   "seq": 7,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b07-patched-c6b",
+   "block": 7,
+   "seq": 8,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b07-mitig-c6o",
+   "block": 7,
+   "seq": 9,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b08-patched-c5",
+   "block": 8,
+   "seq": 1,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b08-vuln-c6o",
+   "block": 8,
+   "seq": 2,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b08-mitig-c6o",
+   "block": 8,
+   "seq": 3,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b08-mitig-c6b",
+   "block": 8,
+   "seq": 4,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b08-vuln-c5",
+   "block": 8,
+   "seq": 5,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b08-mitig-c5",
+   "block": 8,
+   "seq": 6,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b08-patched-c6b",
+   "block": 8,
+   "seq": 7,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b08-vuln-c6b",
+   "block": 8,
+   "seq": 8,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b08-patched-c6o",
+   "block": 8,
+   "seq": 9,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b09-vuln-c6o",
+   "block": 9,
+   "seq": 1,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b09-patched-c6o",
+   "block": 9,
+   "seq": 2,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b09-patched-c5",
+   "block": 9,
+   "seq": 3,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b09-vuln-c5",
+   "block": 9,
+   "seq": 4,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b09-patched-c6b",
+   "block": 9,
+   "seq": 5,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b09-mitig-c5",
+   "block": 9,
+   "seq": 6,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b09-mitig-c6b",
+   "block": 9,
+   "seq": 7,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b09-vuln-c6b",
+   "block": 9,
+   "seq": 8,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b09-mitig-c6o",
+   "block": 9,
+   "seq": 9,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b10-mitig-c5",
+   "block": 10,
+   "seq": 1,
+   "condition": "mitig",
+   "cell": "c5",
+   "mode": "mitig",
+   "tag": "v6-mitig-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b10-patched-c5",
+   "block": 10,
+   "seq": 2,
+   "condition": "patched",
+   "cell": "c5",
+   "mode": "patched",
+   "tag": "v6-patched-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b10-vuln-c6b",
+   "block": 10,
+   "seq": 3,
+   "condition": "vuln",
+   "cell": "c6b",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b10-vuln-c5",
+   "block": 10,
+   "seq": 4,
+   "condition": "vuln",
+   "cell": "c5",
+   "mode": "vuln",
+   "tag": "v6-vuln-c5",
+   "atk_args": "--goal token"
+  },
+  {
+   "id": "v6-b10-patched-c6o",
+   "block": 10,
+   "seq": 5,
+   "condition": "patched",
+   "cell": "c6o",
+   "mode": "patched",
+   "tag": "v6-patched-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b10-mitig-c6o",
+   "block": 10,
+   "seq": 6,
+   "condition": "mitig",
+   "cell": "c6o",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b10-vuln-c6o",
+   "block": 10,
+   "seq": 7,
+   "condition": "vuln",
+   "cell": "c6o",
+   "mode": "vuln",
+   "tag": "v6-vuln-c6o",
+   "atk_args": "--goal jvm --runtime-pick oracle"
+  },
+  {
+   "id": "v6-b10-mitig-c6b",
+   "block": 10,
+   "seq": 8,
+   "condition": "mitig",
+   "cell": "c6b",
+   "mode": "mitig",
+   "tag": "v6-mitig-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  },
+  {
+   "id": "v6-b10-patched-c6b",
+   "block": 10,
+   "seq": 9,
+   "condition": "patched",
+   "cell": "c6b",
+   "mode": "patched",
+   "tag": "v6-patched-c6b",
+   "atk_args": "--goal jvm --runtime-pick build"
+  }
+ ]
+}
