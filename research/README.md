@@ -13,8 +13,11 @@
 | `META-REFLECTION-2026-12-02.md` (리포 루트) | 메타-회고 (six-lens 모드 5) — 라운드 전체의 반복 미스·미닫힌 트랙·재적용 안 된 교훈·게이트 판정 |
 | `meta-reflection-2026-12-02/` | 회고의 증적 등록부(`review-record.json`)와 정식 실험 분석 재실행 출력(`analyze_rerun.md`) |
 | `PUBLIC-POC-CROSSCHECK-2026-12-02.md` | 공개 PoC 8건 교차검증 (Issue #3 트랙 X-1~X-4) — evidence matrix·용어·대조군 감사·선행연구 비교·체인 5·6 조건별 표 |
-| `analysis/agg_chain_results.py` | 체인 5·6 커밋된 `summary.txt`를 조건별로 집계 (`python3 -I research/analysis/agg_chain_results.py exploit/results`) |
-| `reviews/` | 공개 전 독립 감사의 항목 목록과 닫힘 상태 (계획 v2.2 §6) — `2026-12-02-crosscheck-review.md` |
+| `PREREG-V6-2026-12-02.md` | 사전등록 — 트랙 V-6 체인 5·6 판정 검증 (9칸 × N=10, 10블록 무작위 seed 20261202, 증거 우선 판정 조건, 결정 규칙·중단 규칙) |
+| `analysis/agg_chain_results.py` | 체인 5·6 실행 기록을 조건별로 집계 — 표 1 구형 `summary.txt`(11/24~25)·표 2 `verdict.json` 을 나눈다 (`python3 research/analysis/agg_chain_results.py exploit/results`) |
+| `analysis/v6_summary.py` | V-6 칸별 집계 — 1차 지표 k/n(유효 run 전체)·95% Wilson·사유 분해·대조 확인 (`python3 research/analysis/v6_summary.py`) |
+| `schedules/make_v6.py` · `v6-2026-12-02.json` | V-6 스케줄 생성기와 고정된 스케줄 (10블록 × 9칸) |
+| `reviews/` | 공개 전 독립 감사의 항목 목록과 닫힘 상태 (계획 v2.2 §6) — `2026-12-02-crosscheck-review.md` · `2026-12-02-track-v-review.md` |
 | `PREREG-2026-11-23.md` | 사전등록 (arm·프로토콜·지표·결정규칙) + deviation D-1·D-2 (잠금 5fbe402) |
 | `RESULTS-2026-11-23.md` | 실험 A·B 결과 (A causal supported / B INCONCLUSIVE), 독립 감사 반영 |
 | `mechanism/MECH-PLAN.md`·`MECH-RESULTS.md` | 중간 기전 확인 (A Unsafe 헤더 diff · B fastdebug 검증기) + 유출 "불가능 아님" 검토 |

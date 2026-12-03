@@ -27,7 +27,33 @@
   - **트랙 X-1~X-4 완료 (정적)** → `research/PUBLIC-POC-CROSSCHECK-2026-12-02.md`. 외부 PoC 8건을 Issue #3이 고정한 커밋에서 읽어 등급을 매겼다(실앱 원격 RCE 0건).
     선행연구 비교표(PI-2)와 체인 5·6 조건별 표를 넣었다. 공개 전 독립 검토(APPROVE WITH FIXES) 지적 15건을 반영했다 — `research/reviews/2026-12-02-crosscheck-review.md`.
     루트 README 결과 분류표에 등급 열을 더하고 합산 수치를 조건별 수치로 바꿨다. 오라클 빈틈 두 가지(루프백 run의 토큰 경로, `/ops/jobs` 미집계)를 트랙 V-2·V-3로 넘겼다.
-  - 트랙 V-1~V-5, V-6, X-5·X-6: 미착수.
+  - **트랙 V-1~V-5 구현 (12/02 오후):** 판정 오라클 — 새 성공률은 공격자 출력이 아니라 피해자 쪽 증거로만 말한다 (Issue #2).
+    - 판정기 `exploit/verdict.py` (**verdict.v2 — 피해자 쪽 증거 우선**): 체인별 `PASS/FAIL/INVALID/NOT_TESTED`와 생존을 별개 축으로, 러너가
+      공격자 밖에서 수집한 피해자 증거(run 고유 마커 파일·피해자 로그 원시 줄·러너 직접 읽기·운영 토큰 지문)만으로 정한다. 공격자의 종료코드 42·
+      `VERDICT-SUMMARY`는 주장으로서만 대조한다 — 증거가 성립하면 공격자가 `FAILED`라고 써도 PASS, 주장만 있으면 INVALID.
+    - 피해자 `src/J4sRceVictim.java`: 증거용 로그 줄(dispatcher 성공 호출·권한 경로의 명령과 토큰 지문·작업 실행·64KiB 너머 PATCH).
+      **`patchBlob`은 HEAD 원문 그대로** (이유는 아래 교란 사례). 러너: 운영 클라이언트를 별도 `ops` 컨테이너로, 준비 전에는 공격 시작 안 함,
+      공격 종료 10초 뒤 생존 확인, 피해자 시계로 마커 신선함. 회귀 테스트 `exploit/tests/test_verdict.py`(53건). 집계는 구형·verdict 두 표.
+    - **1차 독립 검토 REQUEST CHANGES 22건** — 권한 경로가 만든 체인 6 마커를 구별 못 함, 증거가 성립해도 공격자 주장 때문에 FAIL, 집계 빌드 조회
+      뒤집힘, 빈 토큰 지문 상수 등. 전부 반영했다. 기록 `research/reviews/2026-12-02-track-v-review.md`.
+    - **측정기가 실험을 교란한 사례 (시동 실행 v4):** 피해자 `patchBlob` 안에 넣은 조건부 로그 가지가 웜업 중 한 번도 실행되지 않아 uncommon trap 으로
+      컴파일돼 있었고(C2 `patchBlob` nmethod — hs_err 의 Deoptimization events), 익스플로잇 첫 PATCH 가 그 가지를 타며 디옵티마이즈 → 두 번째 PATCH 가
+      인터프리터에서 돌며 SIGSEGV (2/2 재현). 11/25 기록 "손상 뒤 한참 지나거나 큰 반사 작업 뒤의 첫 PATCH는 해석 실행으로 죽는다"와 같은 메커니즘.
+      `patchBlob`을 원문으로 되돌리고 로그를 호출자의 말단 메서드로 옮긴 뒤 v5~v7 취약 10 run 에서 크래시 0. **교훈: 핫 패스에는 가지를 추가하지 않는다 —
+      시동 실행 없이 V-6 에 들어갔다면 체인 6 이 0/10 으로 측정됐을 것이다.** 시동 실행 산출물 `exploit/results/rce-shake-*` (측정 아님, 집계 제외) —
+      경과 `exploit/results/README.md`.
+    - **2차 독립 검토 (12/02 심야) APPROVE WITH FIXES** — 1차 22건 중 20건 닫힘·2건 부분. 새 지적 14건(반드시 수정 3: 구동 스크립트의 이미지 digest 형식
+      불일치로 첫 run 에서 중단, 집계 분모가 사전등록과 다름, 대조 조건의 피해자 사망이 중단 규칙에 없음)을 전부 반영. 같은 날 계측 진단 1회
+      (`rce-shake-diag-deopt-*`, PrintCompilation)로 JIT 구조를 확인하고(첫 64KiB 너머 PATCH 는 tier-3 `patchBlob` nmethod 에서 실행, `patchBlob` 자체
+      nmethod 는 run 내내 디옵티마이즈되지 않음), 그 run 에서 `kubectl exec` 스트림 리셋(공격자 출력 절단)이라는 하네스 결함을
+      만나 사전등록 §6 에 재실행 규칙을 추가했다(데이터 수집 전). 시동 실행 v7 — 체인 6 빌드 상수 방식 2/2 PASS. 기록은 같은 파일의 "2차 검토" 절.
+    - **3차 확인 검토 (12/03 오전, 새 검토자) APPROVE WITH FIXES** — 2차 14건 중 13건 닫힘·1건 부분. 새 지적 13건(반드시 수정 1): 내가 2차 뒤에 넣은
+      "probe 뒤 절단은 피해자 증거로 판정" 규칙이 쓰기 증명 오보고·거짓 FAIL 을 낼 수 있어 **피해자가 살아 있으면 probe 앞뒤 할 것 없이 하네스 실패(재실행)** 로
+      바꿨고, 커밋 뒤에는 못 고치는 사전등록의 수치·서술 오류(취약 run 수·디옵트 수·C2 `handleBlob` 타임라인·소요 시간)를 로그대로 정정했다. 집계 스크립트의
+      보고 결함 8건, 구동의 셸 환경 변수 상속, `decode id=` 줄 위조 가능성 서술도 고쳤다(피해자 변경은 V-6 뒤). 세 차례 지적 49건 전부 반영.
+  - **트랙 V-6:** 사전등록 `research/PREREG-V6-2026-12-02.md` — 9칸(3조건 × 체인5·체인6-oracle·체인6-빌드상수) × N=10 = 90 run, 10블록 무작위(seed 20261202),
+    구동 `exploit/v6_campaign.sh`, 집계 `research/analysis/v6_summary.py`. 사전등록·스케줄·측정기는 데이터 수집 전에 커밋한다. 캠페인: (결과는 아래에 이어 적는다)
+  - 트랙 X-5·X-6: 미착수 (V-6 GO 뒤).
 - **메타-회고 보고서:** `META-REFLECTION-2026-12-02.md`로 저장소에 등록했다(`3a5056c`).
 
 ### 12/01~02 — 계획 v2.2: Issue #2·#3 반영, PI 미결 정리, 메타-회고 반영
