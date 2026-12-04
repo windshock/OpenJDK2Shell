@@ -3,8 +3,11 @@
 > **상태:** 정적 검토다. 외부 PoC는 실행하지 않았다(`NOT_TESTED`). 외부 저장소의 실행 결과는 저자 보고(`REPORTED_RESULT`)다.
 > 자사 수치는 커밋된 결과 요약 44건에서 다시 세었다(`research/analysis/agg_chain_results.py`).
 > 공개 전 독립 검토를 받아 지적 15건을 반영했다(`research/reviews/2026-12-02-crosscheck-review.md`).
+> **12/05 추록:** 트랙 X-6 독립 Reviewer(Issue #3 6관점 교차 게이트)가 **GO(측정 조건으로 한정) + HOLD(실서비스 일반화·그 밖 환경의 성공률) + PIVOT 유지**로 판정했다.
+> 반영분 — 자사 코드 줄 번호 각주, §1-1 의 GC 시점 신호 전제, §1-4(공개 코드 없는 외부 보고), §3 어휘표, §5·§6 의 V-6 반영, §7 추록. 기록 `research/reviews/2026-12-05-x6-cross-gate-review.md`.
 
-**기준:** 자사 HEAD `80b53f4` · Issue #3 · 계획 v2.2 §4 (PI 승인 12/02).
+**기준:** 자사 HEAD `80b53f4` · Issue #3 · 계획 v2.2 §4 (PI 승인 12/02). 자사 코드의 줄 번호는 이 기준의 것이다 — 뒤의 계측 추가(`5b9e2c2`)로 일부가 밀렸다
+(`J4sRceVictim.java:133`→134, `:395`→423, `:363-371`→388-394, `j4s_rce.py:861`→881; `ops_client.py:35`는 그대로. 12/05 각주).
 **방법:** 외부 8개 저장소는 Issue #3이 고정한 커밋의 파일 23개를 읽었다. 받은 파일의 git blob 해시 23개가 그 커밋의 blob과 모두
 일치한다(독립 검토가 다시 확인). 정적 읽기는 세 갈래로 나눠 수행하고, 등급 판정에 쓴 줄은 다시 직접 확인했다.
 선행연구 5편은 공개 논문 페이지(초록)로 확인했다. 원문 정독은 아니다.
@@ -31,7 +34,7 @@
 | 항목 | 실험 A (DoS 인과) | 체인 4 (HBase REST DoS) | 체인 5 (토큰 경유) | 체인 6 (JVM 내부) |
 |---|---|---|---|---|
 | 진입점·공격자 입력 | `AvatarApp`(Spring Boot 2.7 / Tomcat 9) `POST /api/avatar` 본문 Base64 → `Base64.getDecoder().decode` | Apache HBase REST 2.5.10 기본 설치. scanner 생성 요청의 JSON filter가 `java.util.Base64.getDecoder().decode()`로 디코딩(`ScannerModel.java:219-225`). 인증 없음. 공격은 `ops/hbase_e2e_attack.py` | `J4sRceVictim`(순수 JDK HTTP 서버) 무인증 `PUT /blobs/{id}` Base64 본문, `GET /blobs/{id}/range?off=&len=`, `PATCH /blobs/{id}?off=`. 자격 증명 없음 | 체인 5와 같은 표면 + `GET /actions/{name}?arg=` (캐시한 `Method.invoke(target, arg)`, `J4sRceVictim.java:133`) |
-| 환경 전제 | Temurin 17.0.21+9 (A1·A3·A4) · 17.0.21.1+2 (A2) · G1 1.25 GB · digest 고정 · EPYC-Genoa 6노드 | Temurin 17.0.8+7 · REST JVM `-Xms1g -Xmx1g` (`ops/hbase_e2e_setup.sh:27`) | Temurin 17.0.21+9·17.0.8+7·17.0.19+10·17.0.18+8 · `-Xms2g -Xmx2g -XX:G1HeapRegionSize=1m` · dev 플래그 없는 빌드 | 같음. 여기에 **JDK 17 + CDS 기본 아카이브**와 **손상 뒤 GC 없음**이 필요하다 |
+| 환경 전제 | Temurin 17.0.21+9 (A1·A3·A4) · 17.0.21.1+2 (A2) · G1 1.25 GB · digest 고정 · EPYC-Genoa 6노드 | Temurin 17.0.8+7 · REST JVM `-Xms1g -Xmx1g` (`ops/hbase_e2e_setup.sh:27`) | Temurin 17.0.21+9·17.0.8+7·17.0.19+10·17.0.18+8 · `-Xms2g -Xmx2g -XX:G1HeapRegionSize=1m` · dev 플래그 없는 빌드 | 같음. 여기에 **JDK 17 + CDS 기본 아카이브**와 **손상 뒤 GC 없음**이 필요하다. GC 시점 신호로 무인증 `GET /health` 의 힙 사용량을 공격자가 읽는다(12/05 추가 — 이 신호 없이 되는지는 미측정) |
 | 랩이 제공한 것 | 없음 (랩 앱은 캐시에 보관만 한다). `/api/diag`는 관측용 | 없음 (실제 애플리케이션). scanner 캐시(기본 TTL 1시간·10,000건)와 `DELETE …/scanner/{id}`가 조형 조건 | **앱 exec 싱크** `POST /ops/exec` (`ProcessBuilder("/bin/sh","-c",cmd)`, `J4sRceVictim.java:395`), 토큰 보호, 정상 ops 클라이언트 하니스, 랩 편의 `POST /blobs/validate` | 리플렉션 호출 지점 `/actions/{name}`. 권한 인터페이스는 쓰지 않는다. 단 피해자에는 토큰 보호 exec 경로가 둘 있다(`/ops/exec`, `/ops/jobs`의 작업 실행) |
 | 취약점에 의한 메모리 변화 (검증 방법) | 실험에서는 직접 관측하지 않았다. 크래시 6건은 관측 전 사망으로 `UNKNOWN`, 생존 56건은 length 필드 범위에서 `NOT_OBSERVED`. 기전 48B는 별도 진단으로 실측(`MECH-RESULTS`) | 관측하지 않았다 (JVM 사망만) | blob f071의 length가 `0xa6699aa6`. 검증: 범위 읽기로 인접하지 않은 객체를 읽었고, 러너가 회수 토큰의 지문을 정상 세션 토큰과 대조 | 같은 손상 + OOB 쓰기 3건(각 4바이트: `root.clazz`·`root.slot`·`Action.target`), 실행 뒤 복원 |
 | 성공 오라클 | JVM 생존 (`process_crash`) + stdout의 치명적 오류 블록. 커밋된 stdout으로 SIGSEGV 6/6과 프레임(`oop_oop_iterate` 5, `process_grey_task_entry` 1)은 확인했다. `SEGV_MAPERR`과 스레드명은 hs_err이 커밋되지 않아 저장소에서 미확인 | `/version` 무응답 + RESTServer 프로세스 소실 (`RESTSERVER-DEAD`) | victim 컨테이너의 캐나리 파일 + 토큰 sha256 앞 16자 MATCH + victim 로그의 ops exec 1건. 공격자 쪽에서는 `/ops/exec` 응답의 캐너리 문자열 | `/actions/upper` 응답의 `Process[pid=` (공격자가 봄) + 러너가 확인한 victim 컨테이너의 마커 파일과 "ops exec은 체인 5 몫으로만 1건". 러너는 `ops exec` 로그만 세고 `/ops/jobs` 작업 추가는 세지 않는다 |
@@ -74,6 +77,22 @@
 7번의 `-Xint`·SerialGC 실행(`docs/lab-report.md:35-36`)은 도달 조건을 바꾼 실행이고 손상 대조는 아니다.
 1·3·4·6번에는 run 안의 음성 검사(111-113, 97, 85-88)가 있다. 대조 실행은 아니지만 결함이 없으면 거기서 멈춘다.
 
+### 1-4 공개 코드가 없는 외부 보고 6건 (12/05 추가 — 트랙 X-6 #10)
+
+아래 보고들은 공개된 코드가 없어 위 행렬(코드를 읽어 등급을 매기는 표)에 넣지 않았다. 등급은 매기지 못하고 `REPORTED_RESULT`(공개 코드 없음,
+기술 동등성 판단 불가)로만 둔다. 출처는 `CORRECTION-3.md` C-7 의 표다.
+
+| 주체 | 보고 성과 | 이 문서에서의 취급 |
+|---|---|---|
+| Calif | RCE PoC를 Oracle에 제공(트리거 PoC·데모 공개, 앱 체인 보류) | `REPORTED_RESULT`. 앱 체인의 공개 코드 없음 |
+| Hadrian | Basic 경로 pre-auth 크래시, 별도 랩 pre-auth 코드 실행 + 이후 정상 처리 지속, Jenkins pre-auth RCE | `REPORTED_RESULT`. 자사 체인과 가장 가까운 공개 주장이지만 비교할 코드가 없다 |
+| VulnCheck | 상용 RCE 익스플로잇 제공 공지 | `REPORTED_RESULT`. 비공개 |
+| Akamai | 원인·패치 분석, 코드 실행 경로 추론 | 분석. 재현으로 승격하지 않는다 |
+| JFrog | Calif 체인 해설·조건 분석 | 해설. 독립 재현으로 세지 않는다 |
+| Deep Kondah | BZHI·64B/62B 해설, 4096B 배열 내부 표시값 관측 | 해설. 배열 물리 경계 밖 손상의 증거는 아니다 |
+
+그러므로 "`REAL_APP_RCE` 해당 없음"은 **공개 코드 8건에 한정된 판정**이다.
+
 ## 2. 관찰 연구 비교 (PI-2)
 
 공개 논문 페이지(초록)로 확인한 범위다. "방법" 열은 저자들이 밝힌 것이고 자사가 재검증한 것이 아니다.
@@ -105,8 +124,9 @@ Issue #3의 어휘를 그대로 쓰고 등급 하나를 제안한다. 등급과 
 | `REAL_APP_DOS` | 실제 애플리케이션의 JVM 크래시 | HBase REST 기본 설치 2회 (격리망, 대조 실행 없음) |
 | `LAB_INFOLEAK` | 랩 모델에서의 정보 유출 | 체인 5의 토큰 회수 (449 MiB 읽기) |
 | `LAB_RCE_APP_SINK` | 랩 앱이 제공한 exec 싱크를 통한 코드 실행 | 자사 체인 5. 외부 2·3번 |
-| `LAB_RCE_JVM_PRIMITIVE` | 앱 싱크 없이 JVM 내부 경로로 가는 코드 실행 | 자사 체인 6. 외부 1번 (로컬 `main()`) |
-| `REAL_APP_RCE` | 실제 애플리케이션에서의 코드 실행 | **해당 없음** (자사·외부 8건 모두) |
+| `LAB_RCE_JVM_PRIMITIVE` | 앱 싱크 없이 JVM 내부 경로로 가는 코드 실행. 경로를 괄호로 적어 구별한다 — 같은 등급이라도 원시는 다르다 | 자사 체인 6 (리플렉션 슬롯). 외부 1번 (JIT 코드 캐시, 로컬 `main()`) |
+| `EXPOSURE_INVENTORY` (**제안**, 12/05 정의 추가) | 실행 없이 영향 버전 범위와 CPU 기능을 점검해 노출 여부를 가리는 도구. 공격도 메모리 변화도 없다(8번 행의 기록 기준) | 외부 8번. 근거: 어휘에 방어적 점검 도구가 없어 `TRIGGER_ONLY`와 섞일 수 있다 |
+| `REAL_APP_RCE` | 실제 애플리케이션에서의 코드 실행 | **해당 없음** (자사·외부 공개 코드 8건 모두 — 공개 코드 없는 외부 보고 6건은 §1-4) |
 
 실험 A 자체는 손상을 직접 보지 못했다(생존 56건 `NOT_OBSERVED`, 크래시 6건 `UNKNOWN`). 그래서 `LAB_DOS`로만 등급을 매기고,
 `MEMORY_CORRUPTION`은 별도 진단(`MECH-RESULTS`)에 둔다. 외부 4·5번에 적용한 기준을 자사에도 그대로 적용한 것이다.
@@ -168,7 +188,7 @@ Issue #3의 어휘를 그대로 쓰고 등급 하나를 제안한다. 등급과 
 
 | 환경 | 상태 | 근거 |
 |---|---|---|
-| Temurin 17.0.8+7 · 17.0.18+8 · 17.0.19+10 · 17.0.21+9, CDS 기본, `-Xms2g -Xmx2g -XX:G1HeapRegionSize=1m` | **실측 · 성립** | 위 표. 체인 5 30/30, 체인 6 21회 성공 (빌드 상수 10/10, oracle 11/11) |
+| Temurin 17.0.8+7 · 17.0.18+8 · 17.0.19+10 · 17.0.21+9, CDS 기본, `-Xms2g -Xmx2g -XX:G1HeapRegionSize=1m` | **실측 · 성립**(오라클 보강 전 기록) | 위 표. 체인 5 30/30, 체인 6 21회 성공 (빌드 상수 10/10, oracle 11/11). 17.0.21+9 는 12/03 사전등록 검증으로 갱신 — 체인 5 10/10, 체인 6 두 방식 각 10/10 [0.72, 1.00](`RESULTS-V6-2026-12-03.md`). 나머지 세 빌드는 새 오라클로 재지 않았다 |
 | 17.0.21+9, CDS 끔 | **실측 · 체인 6 불성립** | 위 표. 체인 5는 10회 중 6회 성공(4회는 크래시로 미도달) |
 | JDK 21.0.13+9, 기본 플래그 | 실측 · 불성립 (dev 랩, 커밋된 요약 없음) | 질의 전부 실패 (`E2E-EXPLOIT-SUITE.md` 체인 6 후속) |
 | JDK 21.0.13+9, `-Djdk.reflect.useDirectMethodHandle=false` + `--gdf-slot 147` | 실측 · 1/1 (dev 랩, 커밋된 요약 없음) | 같은 곳 |
@@ -189,8 +209,8 @@ CDS 기본 아카이브, 손상 뒤 GC 없음. 실제 애플리케이션 적용�
 `Class.getDeclaredField(String)`=139)가 CDS 아카이브에 고정된다. 공개 Code Cache 실험(1번)은 별도 선행 접근법으로 적고
 같은 체인·같은 검증 수준으로 표현하지 않는다.
 
-**Q3 인과 귀속.** 자사 체인의 음성 대조(완화·패치)는 있다. 다만 배치당 1회라 통계적 주장이 아니고, 트랙 V-6에서 같은 실험 계약으로
-다시 실행한다. HBase REST에는 대조 실행이 없다. `CVE_ONLY_RCE` 표기는 쓰지 않는다.
+**Q3 인과 귀속.** 자사 체인의 음성 대조(완화·패치)는 있다. 다만 배치당 1회라 통계적 주장이 아니라 트랙 V-6에서 같은 실험 계약으로
+다시 실행했다(12/03 — 완화·패치 6칸 각 10run, 손상 0·세 축 NOT_TESTED·생존: `RESULTS-V6-2026-12-03.md` §3). HBase REST에는 대조 실행이 없다. `CVE_ONLY_RCE` 표기는 쓰지 않는다.
 
 ## 7. 게이트 판정 (Issue #3 §5)
 
@@ -203,6 +223,11 @@ CDS 기본 아카이브, 손상 뒤 GC 없음. 실제 애플리케이션 적용�
 종료 질문 — **어떤 추가 전제를 제거했고, 어느 JVM·앱에서 독립 증거로 보였는가.** 제거한 것: 앱 exec 싱크(체인 6), PoC 쪽
 `Unsafe`·`exec` 호출, Runtime 미러의 빌드 상수(`--runtime-pick oracle`). 보인 곳: Temurin 네 빌드 + CDS 기본, 랩 모델 `J4sRceVictim`.
 보이지 않은 곳: 실제 애플리케이션, JDK 18 이상 기본, CDS 끔, 다른 벤더·GC. "독립 증거"의 독립성에 두 빈틈이 있다(§4).
+
+**추록 (2026-12-05 — 트랙 X-6 독립 Reviewer).** 위 표의 "Issue #2 오라클 미완성"은 낡았다 — 오라클은 12/04 에 완성됐고(실행 계약
+6건, 회귀 테스트 53건, 원자료 90건 재판정 일치), 트랙 V-6 이 위 Q3 의 대조를 같은 계약으로 다시 돌렸다. 판정은 **GO(측정 조건으로
+한정) + HOLD(실서비스 일반화와 그 밖 환경의 성공률) + PIVOT 유지**다. 새 성공률 주장은 V-6 측정 조건(Temurin 17.0.21+9·CDS 기본·
+랩 모델·노드 1대·파드 안 루프백·칸당 N=10)으로만 승인되고, 다른 빌드·CDS 끔·원격·JDK 18 이상·실앱은 HOLD 다.
 
 ## 8. 한계
 

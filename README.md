@@ -13,7 +13,8 @@ NCSC 공지(2026-11-16, "OpenJDK Java 17.0.6 이상, 인증 없는 RCE, CVSS 9.2
 | Java4Shell OOB 쓰기 | `MEMORY_CORRUPTION` | **실측** — 인접 객체 헤더 손상 관측, 완화·수정 빌드에서 CLEAN | `OOB-OBSERVATION-2026-11-18.md`, `CORRECTION-3.md`, `research/mechanism/MECH-RESULTS.md` |
 | Java4Shell → JVM 크래시 (DoS) | `LAB_DOS` (제안) · `REAL_APP_DOS` | **실측 + 인과 확인** — 취약 6/10 vs 패치·완화·정상 입력 0/10. 실앱(HBase REST, 격리망) JVM 크래시 2회 — 대조 실행 없음 | `research/RESULTS-2026-11-23.md`, `exploit/E2E-EXPLOIT-SUITE.md` 체인 3·4 |
 | Java4Shell → 정보 유출 | `LAB_INFOLEAK` | **실측(랩 모델, 11/24)** — 손상된 length로 힙 449 MiB를 읽어 인접하지 않은 객체의 ops 세션 토큰 회수. 실앱 대상 아님 | `exploit/E2E-EXPLOIT-SUITE.md` 체인 5 |
-| Java4Shell → 코드 실행 (RCE) | `LAB_RCE_JVM_PRIMITIVE` (체인 6) · `LAB_RCE_APP_SINK` (체인 5) | **실측(랩 모델, 11/24~25)** — 두 경로. ① 메모리 손상만(체인 6): 피해자의 `Method.invoke`를 `Runtime.exec`로 바꿔 호출 — JDK 17 네 빌드 + CDS 기본 아카이브에서 빌드 상수 없이(`--runtime-pick oracle`) 11/11, 한 번도 재지 않은 빌드(17.0.18·17.0.19) 포함. ② 앱 로직 승격(체인 5): OOB 읽기로 ops 토큰을 회수해 토큰 보호 exec 인터페이스 호출. 빌드·CDS 조건별 성공 수는 `research/PUBLIC-POC-CROSSCHECK-2026-12-02.md` §5 — JDK 17 네 빌드 + CDS 기본에서 체인 5 30/30, 체인 6 21회 성공 (빌드 상수 방식 10/10, oracle 방식 11/11). CDS를 끄면 체인 6은 10회 중 1회. 판정 오라클 보강 전의 수치다(Issue #2). **사전등록 검증(12/03, 트랙 V-6):** Temurin 17.0.21+9·CDS 기본에서 피해자 쪽 증거만으로 판정 — 체인 5 10/10, 체인 6 oracle 10/10, 체인 6 빌드 상수 10/10(각 95% Wilson [0.72, 1.00], 칸당 N=10), 완화 3칸·패치(17.0.21.1+2) 3칸은 대조 유지. 실앱 대상 아님. 외부 보고는 REPORTED (Calif·Hadrian·VulnCheck) | `exploit/E2E-EXPLOIT-SUITE.md` 체인 5·6, `research/RESULTS-V6-2026-12-03.md`, `CORRECTION-3.md` C-7 |
+| Java4Shell → 코드 실행 (RCE) — 11/24~25 기록 | `LAB_RCE_JVM_PRIMITIVE` (체인 6) · `LAB_RCE_APP_SINK` (체인 5) | **REPORTED_RESULT(랩 모델, 판정 오라클 보강 전)** — 두 경로. ① 메모리 손상만(체인 6): 피해자의 `Method.invoke`를 `Runtime.exec`로 바꿔 호출 — JDK 17 네 빌드 + CDS 기본 아카이브에서 빌드 상수 없이(`--runtime-pick oracle`) 11/11, 한 번도 재지 않은 빌드(17.0.18·17.0.19) 포함. ② 앱 로직 승격(체인 5): OOB 읽기로 ops 토큰을 회수해 토큰 보호 exec 인터페이스 호출. 빌드·CDS 조건별 성공 수는 `research/PUBLIC-POC-CROSSCHECK-2026-12-02.md` §5 — JDK 17 네 빌드 + CDS 기본에서 체인 5 30/30, 체인 6 21회 성공 (빌드 상수 방식 10/10, oracle 방식 11/11). CDS를 끄면 체인 6은 성립하지 않는다(oracle 방식 9회 중 1회, 빌드 상수 방식 0/1). 아래 행과 합산·비교하지 않는다. 실앱 대상 아님 | `exploit/E2E-EXPLOIT-SUITE.md` 체인 5·6, `CORRECTION-3.md` C-7 |
+| Java4Shell → 코드 실행 (RCE) — 사전등록 검증 (12/03, 트랙 V-6) | 같은 등급 | **검증됨(랩 모델, 이 조건에서 — 피해자 쪽 증거만으로 판정)** — Temurin 17.0.21+9·CDS 기본에서 체인 5 10/10, 체인 6 oracle 10/10, 체인 6 빌드 상수 10/10(각 95% Wilson [0.72, 1.00], 칸당 N=10), 완화 3칸·패치(17.0.21.1+2) 3칸은 대조 유지. 그 밖의 빌드·CDS 끔·원격 실행·JDK 18 이상은 새 오라클로 재지 않았다. 실앱 대상 아님 | `research/RESULTS-V6-2026-12-03.md`, `research/PREREG-V6-2026-12-02.md` |
 | 역직렬화 체인 (RMI/LDAP → TemplatesImpl) 코드 실행 | (별개 취약점 — 이 용어표 밖) | **실측** — 단 CVE-2026-114938과 **별개**, serialFilter=null·add-opens/exports 조건 | `exploit/E2E-EXPLOIT-SUITE.md` 체인 1·2·1+ |
 
 ### 범위와 한계
@@ -60,11 +61,11 @@ NCSC 공지(2026-11-16, "OpenJDK Java 17.0.6 이상, 인증 없는 RCE, CVSS 9.2
 - 커밋 제목은 내용을 가리려 `Enhance X` / `Improve X` 형태로 작성된다. 연결된 JBS 이슈는 비공개.
 - 패치는 `jdk17u-dev`가 아니라 **`jdk17u`의 릴리스 브랜치**(`jdk17.0.X.Y`)에 올라온다.
 
-## 현재 상태 (2026-11-25)
+## 현재 상태 (2026-12-05)
 
 - **패치는 공개·확인됐다.** 17.0.21.1 (커밋 `8ea73158af`). 자체 빌드 17.0.21.1에서 OOB 미관측 — `exploit/results/jdk17u-build-and-canary.log`.
-- **실증 흐름:** OOB 직접 관측(11/18) → DoS 인과 확인·기전 실측(11/23) → 코드 실행 두 체인(11/24) → 체인 6 후속: 미러 상수 제거·한계 확정(11/25).
-- **대응 자료:** `DEFENDER-GUIDE.md` (v6), `MONITORING-CHECKLIST-2026-11-25.md`, `OPS-SHARING-2026-11-18.md`, `WAS-LOG-CRASH-ANALYSIS-2026-11-18.md`, `KISA-REPLY-2026-11-20.md`.
+- **실증 흐름:** OOB 직접 관측(11/18) → DoS 인과 확인·기전 실측(11/23) → 코드 실행 두 체인(11/24) → 체인 6 후속: 미러 상수 제거·한계 확정(11/25) → 사전등록 검증(트랙 V-6, 12/03): Temurin 17.0.21+9·CDS 기본에서 두 체인 각 10/10 [0.72, 1.00], 완화·패치 대조 유지.
+- **대응 자료:** `DEFENDER-GUIDE.md` (v7), `MONITORING-CHECKLIST-2026-11-25.md`, `OPS-SHARING-2026-11-18.md`, `WAS-LOG-CRASH-ANALYSIS-2026-11-18.md`, `KISA-REPLY-2026-11-20.md`.
 - **열린 문제:** 체인 6의 JDK 18 이상 기본 경로(MethodHandle)는 만들지 않았다 · CDS를 끈 JVM에서 슬롯을 힙에서 읽는 방법은 찾지 못했다 ·
   실제 애플리케이션 대상 코드 실행은 입증하지 않았다 · 응답 본문(`Process[pid=`) 탐지 룰은 검증하지 못했다(공유 pcap가 96바이트 단위 캡처라 응답 본문이 없다) ·
   후속 후보는 `HANDOFF.md` §6.
@@ -113,7 +114,7 @@ AVX-512 VBMI CPU 노드와 kubectl 접속 설정(저장소 미포함)이 필요�
 | `research/PUBLIC-POC-CROSSCHECK-2026-12-02.md` | 공개 PoC 8건 교차검증 — 등급·대조군·선행연구 비교·체인 5·6 조건별 일반화 표 |
 | `META-REFLECTION-2026-12-02.md` | 메타-회고 (six-lens 모드 5) — 라운드 전체의 반복 미스·미닫힌 트랙·게이트 판정 |
 | `exploit/E2E-EXPLOIT-SUITE.md` | E2E 익스플로잇 아키텍처 — 체인 1~6, 결과·전제·한계 |
-| `DEFENDER-GUIDE.md` | 대응 가이드 (v6) — 완화·탐지 신호, 코드 실행 단계의 지표와 적용 범위 |
+| `DEFENDER-GUIDE.md` | 대응 가이드 (v7) — 완화·탐지 신호, 코드 실행 단계의 지표와 적용 범위, 사전등록 검증 수치(12/03) |
 | `MONITORING-CHECKLIST-2026-11-25.md` | 인프라·관제용 체크리스트 — 우선순위·한 실행의 요청 순서·수집 시 주의 |
 | `OPS-SHARING-2026-11-18.md`, `WAS-LOG-CRASH-ANALYSIS-2026-11-18.md` | 관제 공유 문서 — 와이어 시그니처·탐지룰·로그 패턴 |
 | `KISA-REPLY-2026-11-20.md` | KISA 회신 초안 |

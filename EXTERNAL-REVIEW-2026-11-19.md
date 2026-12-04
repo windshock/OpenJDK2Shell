@@ -47,7 +47,7 @@ SAML/JWT 경로의 실증 세부는 여전히 비공개. 우리의 "표적 부�
 | Java 8 Performance Pack | 8u511b33-perf 영향, 8u513-perf 수정 | 우리 문서: "8·11 라인은 별도 확인" — **신규 정보: 8도 -perf만 영향** | 🆕 KISA-REPLY 보강 대상 |
 | GraalVM | "recent builds 영향 보고, Oracle 미확인" | 미검토 | 🆕 |
 | CPU 게이트 | VBMI(+F/BW/BMI2), Ice Lake+/Zen4+, ARM·에뮬·마스킹 불영향 | 우리: Genoa 실측 | ✅ (VBMI가 게이트라는 표현 정확) |
-| MIME/2인자 decode | — | 우리: 2인자 decode(src,dst)도 decode0 호출(intrinsic 발동), PoC Stage1은 dst 128B > 쓰기 112B로 OOB 부재 | ✅ 우리 분석 |
+| MIME/2인자 decode | — | 우리: 2인자 decode(src,dst)도 decode0 호출(intrinsic 발동), PoC Stage1은 쓰기가 자기 버퍼 안에서 끝나 OOB 부재(버퍼는 112바이트 — 12/05 정정: 이전 표기 "dst 128B", `PUBLIC-POC-CROSSCHECK-2026-12-02.md` §1-2 4번) | ✅ 우리 분석 |
 
 ## 4. 커뮤니티가 못 하고 우리가 한 것
 

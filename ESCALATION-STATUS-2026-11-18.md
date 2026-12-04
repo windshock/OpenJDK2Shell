@@ -101,6 +101,7 @@ length 파손의 **부호 제어**(disclosure의 핵심)까지는 미달 — 현
 `decode(src, dst)`도 `decode0`을 호출한다(Base64.java:623) → intrinsic 발동 → 쓰기 발생.
 이전 갱신의 "2인자는 intrinsic 미적용" 주장은 오독. PoC Stage1의 실제 결함은 다른 곳:
 dst를 128B로 잡아 쓰기(dst+48..112)가 **배열 내부에 전부 포함** — OOB가 아예 없음.
+  > **정정(12/05):** 버퍼 크기는 128B가 아니라 **112바이트**(`DECODE_BUF_SIZE` 50 + `OVERFLOW_LEN` 62)다 — 공개 PoC 교차검증(`research/PUBLIC-POC-CROSSCHECK-2026-12-02.md` §1-2 4번)이 고정 커밋의 코드로 확인했다. 결론(OOB 아님)은 같다.
 
 ### 7-2. TLAB 전방 쓰기 상쇄 — Basic auth 표면 승격 구조적 불가 (핵심 발견)
 작은 dst(65B 트리거 → 50B)의 쓰기는 **할당되지 않은 TLAB 미래 영역**에 떨어진다.

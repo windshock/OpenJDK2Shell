@@ -6,6 +6,8 @@ jdk17u/
 exploit/results.json
 ops/.monitor_state
 hs_err_pid*.log
+# 연구 데이터의 hs_err 원본은 추적한다 (계획 v2.2 §9-1)
+!research/**/hs_err_pid*.log
 .DS_Store
 __pycache__/
 exploit/results_diff.json
