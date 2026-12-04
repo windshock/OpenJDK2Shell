@@ -1,0 +1,60 @@
+{
+  "experiment_id": "META-2026-12-05-RERUN-V6-2026-12-03",
+  "hypothesis_id": "EXP-V6-CHAIN56-VERDICT",
+  "source_commit": "fb346eac57cc25da5488b2ee7b8c0e47a29b8bca",
+  "competing_hypotheses": [
+    "H0_chain_success_not_specific_to_vulnerable_build_or_verdict_not_grounded_in_victim_evidence",
+    "H1_chain5_and_chain6_succeed_on_17.0.21+9_cds_default_only_and_verdicts_follow_victim_side_evidence"
+  ],
+  "predictions_before_run": {
+    "H0_chain_success_not_specific_to_vulnerable_build_or_verdict_not_grounded_in_victim_evidence": "Either a control cell (mitigation flag, patched 17.0.21.1+2) shows chain success or victim damage, or verdict.json of some run disagrees with the victim-side evidence re-read independently of verdict.py.",
+    "H1_chain5_and_chain6_succeed_on_17.0.21+9_cds_default_only_and_verdicts_follow_victim_side_evidence": "Under PREREG-V6-2026-12-02 (locked at 63a646d before campaign 1, relocked at e61dbf7 before campaign 2): the three vulnerable cells show chain success in every valid run, the six control cells show no success and no damage (decision rule 'chain verified' + 'control maintained'); harness failures are excluded from all denominators. Paraphrased by the reviewer from the pre-registration; the reviewer had read the reported results before re-running."
+  },
+  "predictions_frozen_before_run": false,
+  "query": {
+    "mode": "measurement_calibration",
+    "replay_manifest_sha256": "36bd8db9c4cf38543906cb282ca4bc5d3df463a872a10b714575628c2e62b2d4",
+    "suffix": []
+  },
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "NOT_TESTED",
+    "G6": "PASS"
+  },
+  "outcome": {
+    "classification": "valid_distinguished",
+    "evidence_refs": [
+      "exploit/results/v6-campaign-20261203-140035.tsv (header + 90 rows, 33212 bytes, sha256 36bd8db9c4cf38543906cb282ca4bc5d3df463a872a10b714575628c2e62b2d4)",
+      "python3 -B research/analysis/v6_summary.py re-run output (identical to research/RESULTS-V6-2026-12-03.md section 3.1): research/meta-reflection-2026-12-05/v6_summary_rerun.md",
+      "python3 -B exploit/tests/test_verdict.py: Ran 53 tests, OK",
+      "re-judge of campaign 2 (90/90 identical to verdict.json), HOLD campaign 1 (92/92) and shakedown runs (9/35 identical, 26 judged by the older oracle) with exploit/verdict.py imported under -B: research/meta-reflection-2026-12-05/v6_summary_rerun.md (section 5)",
+      "victim-side evidence re-read without verdict.py (chain 5: exec exit 0 x10, token fingerprint = admin fingerprint 10/10, PATCH offset 5308416 x10, dispatcher calls 0/10; chain 6: touch marker line 20/20, privileged-path exec 0; controls 60: none): research/meta-reflection-2026-12-05/v6_summary_rerun.md (section 4)",
+      "offline forgery reproduction showing the chain-5 oracle block does not inspect dispatcher calls: research/meta-reflection-2026-12-05/v6_summary_rerun.md (section 6)"
+    ],
+    "note": "G3 is recorded PASS for this data set only: the 30 PASS and 60 NOT_TESTED verdicts were reproduced from victim-side evidence. The oracle has a latent gap: with synthetic evidence, a dispatcher-created chain-5 canary plus one forged 'ops exec' record line yields CHAIN5_TOKEN_EXEC=PASS (exploit/verdict.py chain-5 block does not check dispatcher actions; the victim's 'decode id=' line is not escaped). The campaign-2 data are not affected (dispatcher calls 0/10 in chain-5 runs; no injection in 48,810 'decode id=' lines). G5 is NOT_TESTED: re-judging is an artifact-level re-read of the committed raw data by a reviewer who had already read the reported results, not an independent replication on another node or campaign. G7 (claim-artifact consistency, added by META-REFLECTION-2026-12-02) is not in this schema: five uncorrected document mismatches are listed in META-REFLECTION-2026-12-05.md section 9. predictions_frozen_before_run is false for this re-run; the frozen predictions are those of PREREG-V6-2026-12-02. The skill's validate_record.py was not run (outside the permitted command list)."
+  },
+  "model_update": {
+    "approved": false,
+    "previous_version": "RESULTS-V6-2026-12-03@b478573",
+    "new_version": "RESULTS-V6-2026-12-03@b478573",
+    "witness_ref": null
+  },
+  "next_query_reason": "No new query from this re-run. Open items are in META-REFLECTION-2026-12-05.md section 10: explicit PI decision on the public scope (PI-4), chain-5 dispatcher rule and 'decode id=' escaping with a regression test followed by re-judging the same 90 runs, independent review of plan v2.1/v2.2 and the pre-preregistration record, KISA status, and the five uncorrected document mismatches.",
+  "conclusion_scope": "lab-proven",
+  "target_premises": {
+    "lab_victim_J4sRceVictim": true,
+    "jdk_17.0.21_plus_9": true,
+    "cds_default": true,
+    "single_avx512_node": true,
+    "no_gc_after_corruption": true,
+    "attacker_on_pod_loopback": true,
+    "n_per_cell_10_wilson_lower_0.72": true,
+    "modified_attacker_or_forged_log_lines": false,
+    "real_application_conditions_confirmed": false
+  },
+  "claimed_algorithm_effect": false,
+  "treatment_activated": true
+}

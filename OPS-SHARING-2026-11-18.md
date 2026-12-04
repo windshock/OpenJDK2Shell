@@ -44,6 +44,9 @@ wireshark/tshark 예: `tshark -r j4s-e2e-vuln-attacker-full.pcap.gz -Y "http.req
 4. 완화 확인: `-XX:-UseBASE64Intrinsics` 적용 시 동일 트래픽에 정상 400 응답 유지
    (대조 pcap은 별도 요청 시 제공 가능)
 
+**검증 범위(12/05 추가):** 위 시그니처 후보들은 랩 공격 캡처에서 본 것이다. 실서비스 트래픽에서 이 후보들이 얼마나 오탐을 내는지는 측정하지 않았다
+— 정상 트래픽 대조 없이 그대로 룰로 올리지 않는다(`DEFENDER-GUIDE.md` §3-F·§8, `META-REFLECTION-2026-12-05.md` P2-9).
+
 ## 4. E2E 매트릭스 (7회 실행 전체)
 
 | run | 셀 | 결과 |
