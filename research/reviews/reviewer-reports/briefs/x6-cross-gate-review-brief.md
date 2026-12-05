@@ -4,7 +4,7 @@
 
 당신은 **독립 Reviewer**다(구현자와 컨텍스트가 분리된 새 검토자). Issue #3 §4 의 여섯 번째 작업 — "**독립 Reviewer**: 각 repo별 소스/실험/주장 등급의 불일치를 교차 검토하고, #2 오라클이 미완성이면 새 RCE 성공률 주장을 **HOLD**" — 과 §5 "6관점 교차 게이트"를 수행한다. 산출은 Issue #3 수용 기준에 따른 **GO / HOLD / PIVOT** 판정과 그 근거다.
 
-저장소 `<저장소>` (심볼릭 링크 `<저장소>`도 같은 곳). `main` HEAD `b478573` 위의 커밋되지 않은 작업 트리(트랙 X-5 변경: `DEFENDER-GUIDE.md` v7, `MONITORING-CHECKLIST-2026-11-25.md`, `HANDOFF.md`)가 대상이다.
+저장소 `<저장소>` (심볼릭 링크 `<저장소-링크-경로>`도 같은 곳). `main` HEAD `b478573` 위의 커밋되지 않은 작업 트리(트랙 X-5 변경: `DEFENDER-GUIDE.md` v7, `MONITORING-CHECKLIST-2026-11-25.md`, `HANDOFF.md`)가 대상이다.
 
 할당량 한도로 중단될 수 있다 — 보고서는 절마다 `/tmp/track-x-review6/report.md` 에 덮어써 저장하고, 도구 호출은 크게 나누지 말고 확인한 것부터 차례로 적어 두라.
 

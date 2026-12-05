@@ -5,7 +5,7 @@
 **기준 HEAD:** `fb346ea` (전체 `fb346eac57cc25da5488b2ee7b8c0e47a29b8bca`). R10 구간은 `3e4d3c7..fb346ea` **11커밋**(2026-12-02 09:56 ~ 12-05 07:26 KST). 기록 시점은 2026-12-05.
 
 ## 경계
-- 저장소 `<저장소>` (심볼릭 링크 `<저장소>`도 같은 곳)는 **읽기 전용**. git 은 읽기 전용 하위 명령만(`log`·`show`·`diff`·`grep`·`ls-files`·`shortlog`·`cat-file`·`rev-parse` 등). **파일을 고치거나 만들지 않는다.** `jdk17u/` 안은 전트리 grep 금지(블롭리스 클론 — `git grep` 이 네트워크를 부를 수 있다). 저장소 안에서 `git grep` 할 때는 경로를 제한하라(예: `-- exploit research '*.md'`).
+- 저장소 `<저장소>` (심볼릭 링크 `<저장소-링크-경로>`도 같은 곳)는 **읽기 전용**. git 은 읽기 전용 하위 명령만(`log`·`show`·`diff`·`grep`·`ls-files`·`shortlog`·`cat-file`·`rev-parse` 등). **파일을 고치거나 만들지 않는다.** `jdk17u/` 안은 전트리 grep 금지(블롭리스 클론 — `git grep` 이 네트워크를 부를 수 있다). 저장소 안에서 `git grep` 할 때는 경로를 제한하라(예: `-- exploit research '*.md'`).
 - `kubectl`·클러스터·네트워크 접속 금지(`gh` 도 쓰지 않는다 — 이슈는 스냅샷으로 준비돼 있다). 공격자·러너·구동 스크립트·외부 PoC 실행 금지. 허용: `python3 -B exploit/tests/test_verdict.py`, `python3 -B research/analysis/v6_summary.py`, `python3 -B research/analysis/agg_chain_results.py exploit/results`, 그리고 `/tmp/meta-reflection-2026-12-05/` 안의 읽기 전용 분석 스크립트(`python3 -I -B`). 저장소 파이썬을 import 할 때는 반드시 `-B`(저장소에 `__pycache__` 를 만들지 않는다).
 - **스크래치는 오직 `/tmp/meta-reflection-2026-12-05/`** (이미 있다 — `README.txt` 참고). 보고서는 **절마다 덮어써 저장한다**(할당량 한도로 중단될 수 있다).
 - 긴 줄(수백 KB base64 가 있는 `evidence.tsv`·`ops.log`)에는 역추적이 많은 정규식을 쓰지 말라(이전 검토자가 300초 넘게 멈춘 적이 있다). 줄을 자르거나 `str.find`·제한된 창을 쓰라.

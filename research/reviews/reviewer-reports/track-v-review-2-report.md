@@ -123,7 +123,7 @@ MUST-FIX 기준: 이대로 V-6를 돌리면 거짓 PASS 또는 잘못된 수치�
 - **테스트 45건**: 두 실행 형태 모두 통과. 이름 붙은 테스트가 대응하는 1차 사례를 실제로 막는다(위 닫힘표).
 - **집계**: 표 1의 행이 HEAD 판과 바이트 단위로 같다(44건). 표 2는 run 차원 INVALID를 어느 체인에도 세지 않고 `crashed`/`crash_before_chain`/`not_reached`/`invalid`/`harness`로 가른다. `rce-shake*`는 기본 제외.
 - **스케줄**: 90 항목, 10 블록 × 9칸(블록마다 9칸 모두, `seq` 1~9), 각 (조건, 칸) 10회, 씨드 20261202, 칸 인자는 PREREG §2와 같다. `v6_summary.py`의 칸 판독은 증거의 `mode`·`victim_opts`·`attacker_args`에서 하고 라벨과 다르면 표시한다.
-- **공개 위생(F)**: 커밋될 파일 15개와 `rce-shake-*` 21개 디렉터리(460KB hs_err 2개 포함)에서 `/Users/` 경로(검토 기록이 인용한 "`/Users/`" 문자열뿐)·이메일·kube 설정 내용·미마스킹 `OPS-PASS`/`OPS-TOKEN`·`X-Ops-Token` 값 없음. 16진수 64자리는 이미지 digest뿐. hs_err는 컨테이너 환경(`HOME=/opt/java/openjdk`), 노드 CPU·메모리, 일회성 파드 UID 정도를 드러낸다. `E2E-EXPLOIT-SUITE.md`의 내부 IP(`<ip>`·`<ip>`·`10.233.68.x`)는 **HEAD에 이미 커밋된** 것(297-305·423-430행)이고 이번 변경분에는 없다 — 새로 드러나는 종류는 없다. 노드 이름은 이미 공개된 값.
+- **공개 위생(F)**: 커밋될 파일 15개와 `rce-shake-*` 21개 디렉터리(460KB hs_err 2개 포함)에서 `/Users/` 경로(검토 기록이 인용한 "`/Users/`" 문자열뿐)·이메일·kube 설정 내용·미마스킹 `OPS-PASS`/`OPS-TOKEN`·`X-Ops-Token` 값 없음. 16진수 64자리는 이미지 digest뿐. hs_err는 컨테이너 환경(`HOME=/opt/java/openjdk`), 노드 CPU·메모리, 일회성 파드 UID 정도를 드러낸다. `E2E-EXPLOIT-SUITE.md`의 내부 IP(`<ip>`·`<ip>`·`<ip>`)는 **HEAD에 이미 커밋된** 것(297-305·423-430행)이고 이번 변경분에는 없다 — 새로 드러나는 종류는 없다. 노드 이름은 이미 공개된 값.
 
 ## 확인하지 않은 것
 
